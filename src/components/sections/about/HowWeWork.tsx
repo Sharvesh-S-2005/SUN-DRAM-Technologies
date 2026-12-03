@@ -20,7 +20,8 @@ export function HowWeWork() {
           <p className="mt-6 text-lg leading-8 text-zinc-400">
             We start with one recurring task and agree on what a useful result looks like. Together we identify the
             records it needs, run it in FLINT and compare the output with the team&apos;s own answer. That comparison
-            tells us what works and what needs improving.
+            tells us what works and what needs improving. So far FLINT has been evaluated on sample operational data
+            and public benchmarks; work with pilot teams is the next step.
           </p>
         </FadeIn>
 
