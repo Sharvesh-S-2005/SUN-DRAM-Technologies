@@ -57,11 +57,12 @@ export function Hero() {
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-14">
         <div className="min-w-0">
           <motion.p
-            className="mb-5 text-[0.7rem] uppercase tracking-[0.55em] text-cyan-300/80"
+            className="mb-5 flex items-center gap-4 text-[0.7rem] uppercase tracking-[0.55em] text-cyan-300/80"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
           >
+            <span aria-hidden="true" className="h-px w-8 shrink-0 bg-gold/80" />
             FLINT by SUN-DRAM
           </motion.p>
           <motion.h1
@@ -104,7 +105,7 @@ export function Hero() {
         </div>
 
         <motion.div
-          className="min-w-0 rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur-xl sm:p-8"
+          className="min-w-0 rounded-[2rem] border border-gold/35 bg-white/5 p-6 backdrop-blur-xl sm:p-8"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.5 }}
