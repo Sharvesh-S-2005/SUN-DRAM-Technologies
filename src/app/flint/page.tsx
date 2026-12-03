@@ -102,7 +102,7 @@ export default function FlintPage() {
                 <div className="mt-5">
                   <ManifestSummary />
                 </div>
-                <p className="mt-5 text-sm leading-6 text-cyan-100/90">{manifest.check}</p>
+                <p className="mt-5 text-sm leading-6 text-cyan-300">{manifest.check}</p>
               </Card>
             </FadeIn>
           </div>

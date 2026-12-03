@@ -30,7 +30,7 @@ export function RecognitionAndRegistration() {
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {ITEMS.map((item, index) => (
             <FadeIn key={item.label} delay={index * 0.1}>
-              <Card className="h-full !border-gold/35">
+              <Card className="h-full !border-gold">
                 <p className="text-sm text-gold">{item.label}</p>
                 <h3 className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-white">{item.title}</h3>
                 <p className="mt-4 text-base leading-7 text-zinc-400">{item.body}</p>

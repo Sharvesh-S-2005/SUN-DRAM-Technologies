@@ -23,7 +23,7 @@ export function AboutHeader() {
             </p>
           </FadeIn>
           <FadeIn delay={0.1} className="min-w-0">
-            <div className="rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur-xl sm:p-8">
+            <div className="rounded-[2rem] border border-gold/45 bg-white/5 p-6 backdrop-blur-xl sm:p-8">
               <div className="flex items-start justify-between gap-4">
                 <p className="text-lg leading-7 text-white">A FLINT machine schedule</p>
                 <SampleTag />

@@ -69,7 +69,7 @@ export default function LogisticsPage() {
                 </div>
               ))}
             </div>
-            <p className="mt-5 text-sm leading-6 text-cyan-100/90">{plan.check}</p>
+            <p className="mt-5 text-sm leading-6 text-cyan-300">{plan.check}</p>
             <p className="mt-2 text-sm leading-6 text-zinc-400">
               Total {plan.totalKm} km, measured in straight lines between coordinates, including each return to the
               depot. Road distances, traffic and delivery time windows are not planned yet.

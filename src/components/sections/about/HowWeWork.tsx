@@ -30,7 +30,7 @@ export function HowWeWork() {
             <Card className="h-full !p-6 sm:!p-8">
               <div className="flex items-center justify-between gap-4">
                 <h3 className="text-xl font-semibold text-white">A tutor&apos;s hand-checked list</h3>
-                <span className="shrink-0 rounded-full border border-white/15 px-3 py-1 text-xs text-zinc-400">Sample data</span>
+                <span className="shrink-0 rounded-full border border-gold/80 px-3 py-1 text-xs text-white">Sample data</span>
               </div>
               <p className="mt-3 text-sm leading-6 text-zinc-400">Distinct hackathons per student, counted from the entry sheet.</p>
               <div className="mt-4">
@@ -42,7 +42,7 @@ export function HowWeWork() {
             <Card className="h-full !p-6 sm:!p-8">
               <div className="flex items-center justify-between gap-4">
                 <h3 className="text-xl font-semibold text-white">FLINT&apos;s ranking</h3>
-                <span className="shrink-0 rounded-full border border-white/15 px-3 py-1 text-xs text-zinc-400">Sample data</span>
+                <span className="shrink-0 rounded-full border border-gold/80 px-3 py-1 text-xs text-white">Sample data</span>
               </div>
               <p className="mt-3 text-sm leading-6 text-zinc-400">
                 <span className="text-zinc-500">Read as:</span> {ranking.readAs}

@@ -59,7 +59,7 @@ export function Gantt({ lanes, blocks, finish, laneKey = "lane", followable, fol
                         key={`${block.job}-${block.start}`}
                         title={`${block.job}, ${block.label} on ${block.lane}: minute ${block.start} to ${block.end}`}
                         className={`absolute top-0 flex h-full items-center overflow-hidden rounded-md border px-1.5 text-xs leading-tight ${
-                          active ? "border-cyan-300 bg-cyan-400/25 text-white" : "border-white/15 bg-white/[0.07] text-zinc-300"
+                          active ? "border-cyan-200 bg-cyan-400/40 text-white" : "border-cyan-400/35 bg-cyan-400/10 text-zinc-100"
                         }`}
                         style={{ left: `${(block.start / finish) * 100}%`, width: `${((block.end - block.start) / finish) * 100}%` }}
                       >

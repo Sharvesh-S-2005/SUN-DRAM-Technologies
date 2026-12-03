@@ -16,7 +16,7 @@ const GROUPS = [
 export function Footer() {
   return (
     <footer className="relative px-6 py-12 text-sm text-zinc-500 sm:px-10 lg:px-16">
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(201,164,92,0.7),transparent)]" />
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(220,188,115,0.85),transparent)]" />
       <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.35em] text-white">SUN-DRAM Technologies</p>

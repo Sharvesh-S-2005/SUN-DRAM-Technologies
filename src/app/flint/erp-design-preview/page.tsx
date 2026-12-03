@@ -68,7 +68,7 @@ export default function ErpDesignPreviewPage() {
               <Card className="h-full !p-6 sm:!p-8">
                 <div className="flex items-center justify-between gap-4">
                   <p className="text-sm text-zinc-500">Design preview</p>
-                  <span className="shrink-0 rounded-full border border-white/15 px-3 py-1 text-xs text-zinc-400">Illustration</span>
+                  <span className="shrink-0 rounded-full border border-gold/80 px-3 py-1 text-xs text-white">Illustration</span>
                 </div>
                 <p className="mt-3 text-lg text-white">{ORGANISATION}</p>
                 <ul className="mt-4 grid gap-3 sm:grid-cols-2">
