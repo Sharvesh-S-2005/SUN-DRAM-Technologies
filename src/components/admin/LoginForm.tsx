@@ -69,7 +69,7 @@ export function LoginForm() {
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-full bg-white px-7 py-3 text-sm font-medium text-black transition hover:scale-105 disabled:opacity-60"
+              className="rounded-full bg-[linear-gradient(135deg,#f3e0ad_0%,#cfa95f_52%,#e9cf90_100%)] px-7 py-3 text-sm font-semibold text-black shadow-[0_8px_30px_rgba(201,164,92,0.28)] transition hover:scale-105 disabled:opacity-60"
             >
               {submitting ? "Checking…" : "Sign in"}
             </button>

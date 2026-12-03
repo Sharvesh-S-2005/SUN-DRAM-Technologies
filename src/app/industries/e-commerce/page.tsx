@@ -37,7 +37,7 @@ export default function EcommercePage() {
           </div>
           <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
             <dt className="text-zinc-500">Check</dt>
-            <dd className="mt-1 text-cyan-100/90">{plan.check.replace("Checked: ", "")}</dd>
+            <dd className="mt-1 text-cyan-300">{plan.check.replace("Checked: ", "")}</dd>
           </div>
         </dl>
       </FadeIn>

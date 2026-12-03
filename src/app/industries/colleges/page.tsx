@@ -40,7 +40,7 @@ export default function CollegesPage() {
                 <CapacityBar key={lab.lab} label={`${lab.lab} (${lab.free} free)`} used={lab.used} limit={lab.seats} unit="seats" />
               ))}
             </div>
-            <p className="mt-5 text-sm leading-6 text-cyan-100/90">{plan.check}</p>
+            <p className="mt-5 text-sm leading-6 text-cyan-300">{plan.check}</p>
           </Card>
         </FadeIn>
 

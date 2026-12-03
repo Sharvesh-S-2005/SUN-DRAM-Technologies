@@ -34,7 +34,7 @@ export function IndustryDirectory({ headingLevel = "h2" }: { headingLevel?: "h1"
               <li key={industry.slug} className="min-w-0">
                 <Link
                   href={`/industries/${industry.slug}`}
-                  className="flex h-full flex-col rounded-[2rem] border border-white/10 bg-white/5 p-6 transition hover:border-cyan-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60"
+                  className="flex h-full flex-col rounded-[2rem] border border-gold/45 bg-white/5 p-6 transition hover:border-cyan-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60"
                 >
                   <span className="text-xl font-semibold text-white">{industry.name}</span>
                   <span className="mt-3 text-sm leading-6 text-zinc-400">{industry.line}</span>

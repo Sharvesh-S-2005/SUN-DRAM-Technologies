@@ -28,8 +28,8 @@ export function Hero() {
         transition={{ type: "spring", stiffness: 60, damping: 20, mass: 0.4 }}
         aria-hidden="true"
       >
-        <svg viewBox="0 0 1200 800" className="h-full w-full opacity-40">
-          <g stroke="rgba(255,255,255,0.14)" strokeWidth="1">
+        <svg viewBox="0 0 1200 800" className="h-full w-full opacity-60">
+          <g stroke="rgba(34,211,238,0.28)" strokeWidth="1">
             <path d="M120 180 C300 80, 480 120, 620 260 S900 420, 1080 320" />
             <path d="M170 600 C320 470, 470 480, 610 590 S930 700, 1100 550" />
             <path d="M250 120 L380 280" />
@@ -37,7 +37,7 @@ export function Hero() {
             <path d="M520 420 L720 520" />
           </g>
           {[...Array(18)].map((_, index) => (
-            <circle key={index} cx={120 + index * 60} cy={120 + ((index * 37) % 280)} r="2.2" fill="#6ee7f9" opacity="0.75" />
+            <circle key={index} cx={120 + index * 60} cy={120 + ((index * 37) % 280)} r="3" fill="#22d3ee" opacity="0.95" />
           ))}
         </svg>
       </motion.div>
@@ -57,11 +57,12 @@ export function Hero() {
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-14">
         <div className="min-w-0">
           <motion.p
-            className="mb-5 text-[0.7rem] uppercase tracking-[0.55em] text-cyan-300/80"
+            className="mb-5 flex items-center gap-4 text-[0.7rem] uppercase tracking-[0.55em] font-semibold text-cyan-300"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
           >
+            <span aria-hidden="true" className="h-px w-8 shrink-0 bg-gold" />
             FLINT by SUN-DRAM
           </motion.p>
           <motion.h1
@@ -73,7 +74,7 @@ export function Hero() {
             Turn operational data into schedules, assignments and decisions your team can check.
           </motion.h1>
           <motion.p
-            className="mt-6 max-w-xl text-lg leading-8 text-zinc-300"
+            className="mt-6 max-w-xl text-lg leading-8 text-zinc-100"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -104,7 +105,7 @@ export function Hero() {
         </div>
 
         <motion.div
-          className="min-w-0 rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur-xl sm:p-8"
+          className="min-w-0 rounded-[2rem] border-2 border-gold bg-cyan-950/30 p-6 backdrop-blur-xl sm:p-8"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.5 }}
@@ -121,7 +122,7 @@ export function Hero() {
               caption="Machine schedule: six pump work orders on a lathe, a mill and a drill"
             />
           </div>
-          <p className="mt-4 text-sm leading-6 text-cyan-100/90">
+          <p className="mt-4 text-sm leading-6 text-cyan-300">
             All six orders finish at minute {PUMP_SCHEDULE.finish}. Checked: no machine runs two operations at once, and
             every order keeps its sequence.
           </p>

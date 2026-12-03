@@ -16,6 +16,7 @@ export function ClosingCta({ heading, body, ctaLabel, ctaHref }: ClosingCtaProps
     <Section className="pb-32">
       <Container size="md" className="text-center">
         <FadeIn>
+          <div aria-hidden="true" className="mx-auto mb-8 h-px w-16 bg-gold" />
           <h2 className="text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">{heading}</h2>
           {body && <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-zinc-400">{body}</p>}
           <div className="mt-8 flex justify-center">

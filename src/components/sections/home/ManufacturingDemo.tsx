@@ -68,7 +68,7 @@ export function ManufacturingDemo() {
                 {plan.checks.map((check) => (
                   <div key={check}>
                     <dt className="text-zinc-500">Check</dt>
-                    <dd className="mt-1 text-cyan-100/90">{check}: passed</dd>
+                    <dd className="mt-1 text-cyan-300">{check}: passed</dd>
                   </div>
                 ))}
               </dl>
