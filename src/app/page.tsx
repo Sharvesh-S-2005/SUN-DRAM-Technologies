@@ -1,7 +1,7 @@
 import { Hero } from "@/components/sections/home/Hero";
-import { Problem } from "@/components/sections/home/Problem";
-import { Approach } from "@/components/sections/home/Approach";
-import { Examples } from "@/components/sections/home/Examples";
+import { ManufacturingDemo } from "@/components/sections/home/ManufacturingDemo";
+import { AiDbIntro } from "@/components/sections/home/AiDbIntro";
+import { IndustryDirectory } from "@/components/sections/shared/IndustryDirectory";
 import { ClosingCta } from "@/components/sections/shared/ClosingCta";
 import { OrganizationJsonLd } from "@/components/sections/home/OrganizationJsonLd";
 
@@ -10,12 +10,12 @@ export default function Home() {
     <>
       <OrganizationJsonLd />
       <Hero />
-      <Problem />
-      <Approach />
-      <Examples />
+      <ManufacturingDemo />
+      <AiDbIntro />
+      <IndustryDirectory />
       <ClosingCta
-        heading="What takes your team an afternoon to prepare?"
-        body="Bring one recurring question, spreadsheet report or planning task. We’ll use it to shape a FLINT demo for your team."
+        heading="Which report or plan does your team rebuild every week?"
+        body="Tell us what records you start with, what rules you follow and what the finished result needs to show. We’ll use that task to shape your FLINT demo."
         ctaLabel="Request a demo"
         ctaHref="/contact"
       />

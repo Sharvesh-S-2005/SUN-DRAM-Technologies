@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { SampleOutput } from "@/components/ui/SampleOutput";
-import { SAMPLES } from "@/content/samples";
+import { Gantt } from "@/components/ui/Gantt";
+import { SampleTag } from "@/components/ui/SampleTag";
+import { PUMP_SCHEDULE } from "@/content/plans";
 
 export function Hero() {
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
@@ -52,7 +54,7 @@ export function Hero() {
         ))}
       </div>
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-14">
         <div className="min-w-0">
           <motion.p
             className="mb-5 text-[0.7rem] uppercase tracking-[0.55em] text-cyan-300/80"
@@ -63,21 +65,28 @@ export function Hero() {
             FLINT by SUN-DRAM
           </motion.p>
           <motion.h1
-            className="text-4xl font-semibold tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl"
+            className="text-4xl font-semibold tracking-[-0.04em] text-white sm:text-5xl"
             initial={{ opacity: 0, y: 30, filter: "blur(16px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 1.1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           >
-            Ask a question about your data. Get a report or a plan.
+            Turn operational data into schedules, assignments and decisions your team can check.
           </motion.h1>
           <motion.p
-            className="mt-6 max-w-xl text-lg leading-8 text-zinc-300 sm:text-xl"
+            className="mt-6 max-w-xl text-lg leading-8 text-zinc-300"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            FLINT by SUN-DRAM lets your team ask in plain language, see how the request was understood, and download
-            the result as PDF or Excel.
+            FLINT is SUN-DRAM&apos;s reporting and planning software, powered by{" "}
+            <Link
+              href="/flint/ai-db"
+              className="rounded text-cyan-300 underline underline-offset-4 hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60"
+            >
+              FLINT AI DB
+            </Link>
+            , our data layer built on PostgreSQL. Describe the work in plain language. FLINT uses your records to
+            calculate a result, shows how it understood the instruction and delivers a report your team can use.
           </motion.p>
           <motion.div
             className="mt-10 flex flex-col items-start gap-4 sm:flex-row"
@@ -85,8 +94,8 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
           >
-            <Button href="/sample-report.pdf" variant="primary">
-              See a sample report
+            <Button href="/sample-schedule.pdf" variant="primary">
+              See a sample schedule
             </Button>
             <Button href="/contact" variant="secondary">
               Request a demo
@@ -95,12 +104,27 @@ export function Hero() {
         </div>
 
         <motion.div
-          className="min-w-0"
+          className="min-w-0 rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur-xl sm:p-8"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.5 }}
         >
-          <SampleOutput sample={SAMPLES.onDuty} />
+          <div className="flex items-start justify-between gap-4">
+            <p className="text-lg leading-7 text-white">Machine schedule for six pump work orders</p>
+            <SampleTag />
+          </div>
+          <div className="mt-5">
+            <Gantt
+              lanes={PUMP_SCHEDULE.machines}
+              blocks={PUMP_SCHEDULE.blocks}
+              finish={PUMP_SCHEDULE.finish}
+              caption="Machine schedule: six pump work orders on a lathe, a mill and a drill"
+            />
+          </div>
+          <p className="mt-4 text-sm leading-6 text-cyan-100/90">
+            All six orders finish at minute {PUMP_SCHEDULE.finish}. Checked: no machine runs two operations at once, and
+            every order keeps its sequence.
+          </p>
         </motion.div>
       </div>
     </section>

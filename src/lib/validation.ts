@@ -2,6 +2,8 @@ export type ContactFormValues = {
   name: string;
   email: string;
   organisation: string;
+  interest: string;
+  industry: string;
   description: string;
   phone: string;
   company_website: string;
@@ -20,7 +22,7 @@ export function validateName(name: string): string | undefined {
 }
 
 export function validateEmail(email: string): string | undefined {
-  if (!email) return "An email address is required so we can reply.";
+  if (!email) return "A work email is required so we can reply.";
   if (email.length > 160 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "Enter a valid email address.";
   return undefined;
 }
@@ -41,10 +43,16 @@ export function validatePhone(phone: string): string | undefined {
 }
 
 export function validateDescription(description: string): string | undefined {
-  if (!description) return "Please describe what you would like to ask or plan.";
+  if (!description) return "Please describe your task.";
   if (description.length < 10 || description.length > 1000) {
     return "This must be between 10 and 1000 characters.";
   }
+  return undefined;
+}
+
+export function validateChoice(value: string, what: string): string | undefined {
+  if (!value) return `Please choose ${what}.`;
+  if (value.length > 60) return "That choice is too long.";
   return undefined;
 }
 
@@ -59,6 +67,12 @@ export function validateContactForm(values: ContactFormValues): ContactFormError
 
   const organisationError = validateOrganisation(values.organisation);
   if (organisationError) errors.organisation = organisationError;
+
+  const interestError = validateChoice(values.interest, "what you are interested in");
+  if (interestError) errors.interest = interestError;
+
+  const industryError = validateChoice(values.industry, "an industry");
+  if (industryError) errors.industry = industryError;
 
   const descriptionError = validateDescription(values.description);
   if (descriptionError) errors.description = descriptionError;

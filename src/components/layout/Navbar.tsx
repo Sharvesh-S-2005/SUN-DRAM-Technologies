@@ -25,21 +25,41 @@ export function Navbar() {
 
           <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
             {NAV_LINKS.map((link) => {
-              const isActive = pathname === link.href;
+              const isActive = pathname === link.href || pathname.startsWith(`${link.href}/`);
               return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`relative py-2 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60 rounded ${
-                    isActive ? "text-cyan-300" : "text-zinc-400 hover:text-white"
-                  }`}
-                >
-                  {link.label}
-                  {isActive && (
-                    <span className="absolute -bottom-1 left-0 h-px w-full bg-cyan-400" aria-hidden="true" />
+                <div key={link.href} className="group relative">
+                  <Link
+                    href={link.href}
+                    aria-current={pathname === link.href ? "page" : undefined}
+                    className={`relative block py-2 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60 rounded ${
+                      isActive ? "text-cyan-300" : "text-zinc-400 hover:text-white"
+                    }`}
+                  >
+                    {link.label}
+                    {isActive && (
+                      <span className="absolute -bottom-1 left-0 h-px w-full bg-cyan-400" aria-hidden="true" />
+                    )}
+                  </Link>
+                  {link.children && (
+                    <div className="invisible absolute left-1/2 top-full z-50 w-56 -translate-x-1/2 pt-3 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                      <ul className="rounded-2xl border border-white/10 bg-black/95 p-2 backdrop-blur-xl">
+                        {link.children.map((child) => (
+                          <li key={child.href}>
+                            <Link
+                              href={child.href}
+                              aria-current={pathname === child.href ? "page" : undefined}
+                              className={`block rounded-xl px-4 py-2.5 text-sm transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60 ${
+                                pathname === child.href ? "text-cyan-300" : "text-zinc-300 hover:text-white"
+                              }`}
+                            >
+                              {child.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   )}
-                </Link>
+                </div>
               );
             })}
           </nav>

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s — SUN-DRAM Technologies",
   },
   description:
-    "SUN-DRAM Technologies builds FLINT: ask a question about your organisation's data in plain language and get a report or a plan as PDF or Excel.",
+    "SUN-DRAM Technologies builds FLINT and FLINT AI DB: describe the work in plain language and turn operational data into schedules, assignments and reports your team can check.",
   openGraph: {
     siteName: "SUN-DRAM Technologies",
     type: "website",

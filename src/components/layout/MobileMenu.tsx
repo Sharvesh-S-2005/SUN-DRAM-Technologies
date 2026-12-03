@@ -49,10 +49,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
         >
           <div className="h-18 shrink-0" aria-hidden="true" />
-          <nav
-            className="flex flex-1 flex-col items-center justify-center gap-8 px-6"
-            aria-label="Primary"
-          >
+          <nav className="flex flex-1 flex-col gap-6 overflow-y-auto px-8 pb-10 pt-6" aria-label="Primary">
             {NAV_LINKS.map((link, index) => {
               const isActive = pathname === link.href;
               return (
@@ -65,16 +62,33 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
                   <Link
                     href={link.href}
                     aria-current={isActive ? "page" : undefined}
-                    className={`text-3xl font-semibold tracking-[-0.02em] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60 rounded ${
+                    className={`text-2xl font-semibold tracking-[-0.02em] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60 rounded ${
                       isActive ? "text-cyan-300" : "text-white"
                     }`}
                   >
                     {link.label}
                   </Link>
+                  {link.children && (
+                    <ul className="mt-3 flex flex-col gap-3 border-l border-white/10 pl-4">
+                      {link.children.map((child) => (
+                        <li key={child.href}>
+                          <Link
+                            href={child.href}
+                            aria-current={pathname === child.href ? "page" : undefined}
+                            className={`text-base transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60 rounded ${
+                              pathname === child.href ? "text-cyan-300" : "text-zinc-300"
+                            }`}
+                          >
+                            {child.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </motion.div>
               );
             })}
-            <Button href="/contact" variant="primary" className="mt-4">
+            <Button href="/contact" variant="primary" className="mt-2 self-start">
               Request a demo
             </Button>
           </nav>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Card } from "@/components/ui/Card";
+import { INDUSTRIES, INTERESTS } from "@/content/plans";
 import {
   validateContactForm,
   type ContactFormErrors,
@@ -12,6 +13,8 @@ const INITIAL_VALUES: ContactFormValues = {
   name: "",
   email: "",
   organisation: "",
+  interest: "A FLINT demo",
+  industry: "",
   description: "",
   phone: "",
   company_website: "",
@@ -23,9 +26,11 @@ type Status = "idle" | "submitting" | "success" | "error";
 const INPUT_CLASSES =
   "w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-sm text-white outline-none focus:border-cyan-400/60";
 
-const TEXT_FIELDS: { field: Exclude<Field, "description">; label: string; type: string; placeholder: string; autoComplete: string }[] = [
+const INDUSTRY_CHOICES = [...INDUSTRIES.map((industry) => industry.name), "Other"];
+
+const TEXT_FIELDS: { field: "name" | "email" | "organisation"; label: string; type: string; placeholder: string; autoComplete: string }[] = [
   { field: "name", label: "Name", type: "text", placeholder: "Your name", autoComplete: "name" },
-  { field: "email", label: "Email", type: "email", placeholder: "you@college.edu", autoComplete: "email" },
+  { field: "email", label: "Work email", type: "email", placeholder: "you@organisation.com", autoComplete: "email" },
   { field: "organisation", label: "Organisation", type: "text", placeholder: "Your college or organisation", autoComplete: "organization" },
 ];
 
@@ -39,9 +44,17 @@ export function ContactForm() {
 
   // An example chosen elsewhere on the site arrives as ?topic=...; it starts the question, and stays editable.
   useEffect(() => {
-    const topic = new URLSearchParams(window.location.search).get("topic");
-    if (topic) {
-      setValues((current) => (current.description ? current : { ...current, description: topic.slice(0, 1000) }));
+    const query = new URLSearchParams(window.location.search);
+    const topic = query.get("topic");
+    const interest = INTERESTS.find((choice) => choice === query.get("interest"));
+    const industry = INDUSTRY_CHOICES.find((choice) => choice === query.get("industry"));
+    if (topic || interest || industry) {
+      setValues((current) => ({
+        ...current,
+        interest: interest ?? current.interest,
+        industry: industry ?? current.industry,
+        description: current.description || (topic ? topic.slice(0, 1000) : ""),
+      }));
     }
   }, []);
 
@@ -62,7 +75,7 @@ export function ContactForm() {
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    setTouched({ name: true, email: true, organisation: true, description: true, phone: true });
+    setTouched({ name: true, email: true, organisation: true, interest: true, industry: true, description: true, phone: true });
     const validationErrors = validateContactForm(values);
     setErrors(validationErrors);
 
@@ -84,7 +97,7 @@ export function ContactForm() {
     } catch {
       setStatus("error");
       setErrorMessage(
-        "We couldn't send your demo request. Please try again, or write to founder@sundram.tech.",
+        "We couldn't send your enquiry. Please try again, or write to founder@sundram.tech.",
       );
     }
   }
@@ -101,7 +114,7 @@ export function ContactForm() {
     return (
       <Card>
         <div ref={confirmationRef} tabIndex={-1} className="outline-none">
-          <p className="text-lg font-semibold text-white">Thank you. SUN-DRAM has received your demo request.</p>
+          <p className="text-lg font-semibold text-white">Thank you. SUN-DRAM has received your enquiry.</p>
           <p className="mt-3 text-sm leading-6 text-zinc-400">
             We will reply to the email address you gave, typically within one business day.
           </p>
@@ -110,7 +123,7 @@ export function ContactForm() {
             onClick={resetForm}
             className="mt-6 text-sm text-cyan-300 underline underline-offset-4 hover:text-cyan-200"
           >
-            Send another request
+            Send another enquiry
           </button>
         </div>
       </Card>
@@ -119,6 +132,7 @@ export function ContactForm() {
 
   const shown = (field: Field) => (touched[field] ? errors[field] : undefined);
   const descriptionError = shown("description");
+  const industryError = shown("industry");
   const phoneError = shown("phone");
   const submitting = status === "submitting";
 
@@ -145,9 +159,33 @@ export function ContactForm() {
           />
         </div>
 
+        <fieldset>
+          <legend className="mb-3 block text-sm text-zinc-400">I&apos;m interested in</legend>
+          <div className="flex flex-wrap gap-2">
+            {INTERESTS.map((choice) => (
+              <label
+                key={choice}
+                className={`cursor-pointer rounded-full border px-4 py-2 text-sm transition focus-within:ring-2 focus-within:ring-cyan-400/60 ${
+                  values.interest === choice ? "border-cyan-400/60 bg-cyan-400/10 text-cyan-100" : "border-white/10 text-zinc-400 hover:text-white"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="interest"
+                  value={choice}
+                  checked={values.interest === choice}
+                  onChange={() => handleChange("interest", choice)}
+                  className="sr-only"
+                />
+                {choice}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
         <div>
           <label htmlFor="description" className="mb-2 block text-sm text-zinc-400">
-            What would you like to ask or plan?
+            Describe your task
           </label>
           <textarea
             id="description"
@@ -156,7 +194,7 @@ export function ContactForm() {
             value={values.description}
             onChange={(event) => handleChange("description", event.target.value)}
             onBlur={() => handleBlur("description")}
-            placeholder="Each Friday I combine three class registers to prepare an on-duty summary."
+            placeholder="Each morning I sequence the day’s work orders across three shared machines from a spreadsheet of operations and run times."
             aria-invalid={descriptionError ? "true" : undefined}
             aria-describedby={descriptionError ? "description-error" : undefined}
             className={`${INPUT_CLASSES} resize-y`}
@@ -198,6 +236,34 @@ export function ContactForm() {
         })}
 
         <div>
+          <label htmlFor="industry" className="mb-2 block text-sm text-zinc-400">
+            Industry
+          </label>
+          <select
+            id="industry"
+            required
+            value={values.industry}
+            onChange={(event) => handleChange("industry", event.target.value)}
+            onBlur={() => handleBlur("industry")}
+            aria-invalid={industryError ? "true" : undefined}
+            aria-describedby={industryError ? "industry-error" : undefined}
+            className={`${INPUT_CLASSES} [color-scheme:dark]`}
+          >
+            <option value="">Choose an industry</option>
+            {INDUSTRY_CHOICES.map((choice) => (
+              <option key={choice} value={choice}>
+                {choice}
+              </option>
+            ))}
+          </select>
+          {industryError && (
+            <p id="industry-error" className="mt-2 text-sm text-zinc-400">
+              {industryError}
+            </p>
+          )}
+        </div>
+
+        <div>
           <label htmlFor="phone" className="mb-2 block text-sm text-zinc-400">
             Phone (optional)
           </label>
@@ -225,7 +291,7 @@ export function ContactForm() {
           disabled={submitting}
           className="mt-2 rounded-full bg-white px-7 py-3 text-sm font-medium text-black transition hover:scale-105 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
         >
-          {submitting ? "Sending…" : "Request a demo"}
+          {submitting ? "Sending…" : "Send enquiry"}
         </button>
       </form>
     </Card>
