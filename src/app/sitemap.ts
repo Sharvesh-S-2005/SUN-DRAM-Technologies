@@ -1,7 +1,20 @@
 import type { MetadataRoute } from "next";
 
 const BASE_URL = "https://company.sundram.tech";
-const ROUTES = ["/", "/flint", "/about", "/contact"];
+const ROUTES = [
+  "/",
+  "/flint",
+  "/flint/ai-db",
+  "/flint/erp-design-preview",
+  "/industries",
+  "/industries/colleges",
+  "/industries/manufacturing",
+  "/industries/logistics",
+  "/industries/it-planning",
+  "/industries/e-commerce",
+  "/about",
+  "/contact",
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return ROUTES.map((route) => ({

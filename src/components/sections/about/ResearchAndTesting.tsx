@@ -6,16 +6,12 @@ import { FadeIn } from "@/components/motion/FadeIn";
 
 const ITEMS = [
   {
-    title: "Research funding",
-    body: "Founder Sharvesh Senthilkumar received Government of Tamil Nadu funding for a quantum research project. The funding is for that research project.",
-  },
-  {
-    title: "Company registration",
-    body: "SUN-DRAM Technologies is registered under India's Ministry of Micro, Small and Medium Enterprises.",
+    title: "The founder’s research",
+    body: "Sharvesh received Government of Tamil Nadu funding for a quantum research project. The funding is for that research project.",
   },
   {
     title: "FLINT testing",
-    body: "FLINT's reporting and planning have been tested on synthetic data and selected public benchmarks. Customer validation is the next step.",
+    body: "FLINT has been evaluated on sample operational data and public benchmarks. We are seeking pilot teams to compare its results with their own working records.",
   },
 ];
 
@@ -25,12 +21,10 @@ export function ResearchAndTesting() {
       <Container size="xl">
         <FadeIn className="max-w-3xl">
           <Eyebrow>RESEARCH AND TESTING</Eyebrow>
-          <h2 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
-            Research and testing.
-          </h2>
+          <h2 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">Research and testing.</h2>
         </FadeIn>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {ITEMS.map((item, index) => (
             <FadeIn key={item.title} delay={index * 0.1}>
               <Card className="h-full">

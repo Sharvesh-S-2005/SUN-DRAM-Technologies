@@ -7,7 +7,7 @@ import { ClosingCta } from "@/components/sections/shared/ClosingCta";
 export const metadata: Metadata = {
   title: { absolute: "About SUN-DRAM Technologies" },
   description:
-    "SUN-DRAM Technologies, founded by Sharvesh Senthilkumar in Coimbatore, builds FLINT: software for reporting and planning with your organisation's data.",
+    "SUN-DRAM Technologies, founded by Sharvesh Senthilkumar, builds FLINT and FLINT AI DB in Coimbatore: software for operational reporting, allocation and scheduling.",
 };
 
 export default function AboutPage() {
@@ -17,8 +17,8 @@ export default function AboutPage() {
       <HowWeWork />
       <ResearchAndTesting />
       <ClosingCta
-        heading="What takes your team an afternoon to prepare?"
-        body="Bring one recurring question, spreadsheet report or planning task. We’ll use it to shape a FLINT demo for your team."
+        heading="Which report or plan does your team rebuild every week?"
+        body="We are seeking pilot teams to compare FLINT’s results with their own working records."
         ctaLabel="Request a demo"
         ctaHref="/contact"
       />

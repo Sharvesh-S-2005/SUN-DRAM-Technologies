@@ -6,8 +6,8 @@ import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 
 export const metadata: Metadata = {
-  title: { absolute: "Request a FLINT Demo" },
-  description: "Tell SUN-DRAM Technologies one question your team asks or one plan you prepare regularly, and we will prepare a FLINT demo around it.",
+  title: { absolute: "Contact SUN-DRAM Technologies — Demo and Integration Enquiries" },
+  description: "Ask for a FLINT demo, a database connection, an API walkthrough or an ERP design preview. Tell us your records, your task and the rules a useful result must satisfy.",
 };
 
 export default function ContactPage() {
