@@ -10,20 +10,40 @@ import {
 
 const INITIAL_VALUES: ContactFormValues = {
   name: "",
-  phone: "",
+  email: "",
+  organisation: "",
   description: "",
+  phone: "",
   company_website: "",
 };
 
+type Field = keyof Omit<ContactFormValues, "company_website">;
 type Status = "idle" | "submitting" | "success" | "error";
+
+const INPUT_CLASSES =
+  "w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-sm text-white outline-none focus:border-cyan-400/60";
+
+const TEXT_FIELDS: { field: Exclude<Field, "description">; label: string; type: string; placeholder: string; autoComplete: string }[] = [
+  { field: "name", label: "Name", type: "text", placeholder: "Your name", autoComplete: "name" },
+  { field: "email", label: "Email", type: "email", placeholder: "you@college.edu", autoComplete: "email" },
+  { field: "organisation", label: "Organisation", type: "text", placeholder: "Your college or organisation", autoComplete: "organization" },
+];
 
 export function ContactForm() {
   const [values, setValues] = useState<ContactFormValues>(INITIAL_VALUES);
-  const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const confirmationRef = useRef<HTMLDivElement | null>(null);
+
+  // An example chosen elsewhere on the site arrives as ?topic=...; it starts the question, and stays editable.
+  useEffect(() => {
+    const topic = new URLSearchParams(window.location.search).get("topic");
+    if (topic) {
+      setValues((current) => (current.description ? current : { ...current, description: topic.slice(0, 1000) }));
+    }
+  }, []);
 
   useEffect(() => {
     if (status === "success") {
@@ -31,7 +51,7 @@ export function ContactForm() {
     }
   }, [status]);
 
-  function handleBlur(field: keyof ContactFormValues) {
+  function handleBlur(field: Field) {
     setTouched((current) => ({ ...current, [field]: true }));
     setErrors(validateContactForm(values));
   }
@@ -42,7 +62,7 @@ export function ContactForm() {
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    setTouched({ name: true, phone: true, description: true });
+    setTouched({ name: true, email: true, organisation: true, description: true, phone: true });
     const validationErrors = validateContactForm(values);
     setErrors(validationErrors);
 
@@ -63,7 +83,9 @@ export function ContactForm() {
       setStatus("success");
     } catch {
       setStatus("error");
-      setErrorMessage("We couldn't submit your enquiry. Please try again, or reach us directly at +91 63697 66990.");
+      setErrorMessage(
+        "We couldn't send your demo request. Please try again, or write to founder@sundram.tech.",
+      );
     }
   }
 
@@ -79,32 +101,32 @@ export function ContactForm() {
     return (
       <Card>
         <div ref={confirmationRef} tabIndex={-1} className="outline-none">
-          <p className="text-lg font-semibold text-white">Thank you. Your enquiry has been received.</p>
+          <p className="text-lg font-semibold text-white">Thank you. SUN-DRAM has received your demo request.</p>
           <p className="mt-3 text-sm leading-6 text-zinc-400">
-            We will contact you on the number you provided, typically within one business day.
+            We will reply to the email address you gave, typically within one business day.
           </p>
           <button
             type="button"
             onClick={resetForm}
             className="mt-6 text-sm text-cyan-300 underline underline-offset-4 hover:text-cyan-200"
           >
-            Send another enquiry
+            Send another request
           </button>
         </div>
       </Card>
     );
   }
 
-  const nameError = touched.name ? errors.name : undefined;
-  const phoneError = touched.phone ? errors.phone : undefined;
-  const descriptionError = touched.description ? errors.description : undefined;
+  const shown = (field: Field) => (touched[field] ? errors[field] : undefined);
+  const descriptionError = shown("description");
+  const phoneError = shown("phone");
   const submitting = status === "submitting";
 
   return (
     <Card>
       <form className="flex flex-col gap-5" onSubmit={handleSubmit} noValidate>
         {errorMessage && (
-          <p className="rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-zinc-300">
+          <p role="alert" className="rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-zinc-300">
             {errorMessage}
           </p>
         )}
@@ -124,69 +146,76 @@ export function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="name" className="mb-2 block text-sm text-zinc-400">
-            Name
+          <label htmlFor="description" className="mb-2 block text-sm text-zinc-400">
+            What would you like to ask or plan?
           </label>
-          <input
-            id="name"
-            type="text"
-            value={values.name}
-            onChange={(event) => handleChange("name", event.target.value)}
-            onBlur={() => handleBlur("name")}
-            placeholder="Your name"
-            aria-invalid={nameError ? "true" : undefined}
-            aria-describedby={nameError ? "name-error" : undefined}
-            className="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-sm text-white outline-none focus:border-cyan-400/60"
+          <textarea
+            id="description"
+            required
+            rows={7}
+            value={values.description}
+            onChange={(event) => handleChange("description", event.target.value)}
+            onBlur={() => handleBlur("description")}
+            placeholder="Each Friday I combine three class registers to prepare an on-duty summary."
+            aria-invalid={descriptionError ? "true" : undefined}
+            aria-describedby={descriptionError ? "description-error" : undefined}
+            className={`${INPUT_CLASSES} resize-y`}
           />
-          {nameError && (
-            <p id="name-error" className="mt-2 text-sm text-zinc-400">
-              {nameError}
+          {descriptionError && (
+            <p id="description-error" className="mt-2 text-sm text-zinc-400">
+              {descriptionError}
             </p>
           )}
         </div>
 
+        {TEXT_FIELDS.map(({ field, label, type, placeholder, autoComplete }) => {
+          const error = shown(field);
+          return (
+            <div key={field}>
+              <label htmlFor={field} className="mb-2 block text-sm text-zinc-400">
+                {label}
+              </label>
+              <input
+                id={field}
+                type={type}
+                required
+                autoComplete={autoComplete}
+                value={values[field]}
+                onChange={(event) => handleChange(field, event.target.value)}
+                onBlur={() => handleBlur(field)}
+                placeholder={placeholder}
+                aria-invalid={error ? "true" : undefined}
+                aria-describedby={error ? `${field}-error` : undefined}
+                className={INPUT_CLASSES}
+              />
+              {error && (
+                <p id={`${field}-error`} className="mt-2 text-sm text-zinc-400">
+                  {error}
+                </p>
+              )}
+            </div>
+          );
+        })}
+
         <div>
           <label htmlFor="phone" className="mb-2 block text-sm text-zinc-400">
-            Phone Number
+            Phone (optional)
           </label>
           <input
             id="phone"
             type="tel"
-            required
+            autoComplete="tel"
             value={values.phone}
             onChange={(event) => handleChange("phone", event.target.value)}
             onBlur={() => handleBlur("phone")}
             placeholder="Phone number"
             aria-invalid={phoneError ? "true" : undefined}
             aria-describedby={phoneError ? "phone-error" : undefined}
-            className="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-sm text-white outline-none focus:border-cyan-400/60"
+            className={INPUT_CLASSES}
           />
           {phoneError && (
             <p id="phone-error" className="mt-2 text-sm text-zinc-400">
               {phoneError}
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label htmlFor="description" className="mb-2 block text-sm text-zinc-400">
-            Description
-          </label>
-          <textarea
-            id="description"
-            required
-            rows={5}
-            value={values.description}
-            onChange={(event) => handleChange("description", event.target.value)}
-            onBlur={() => handleBlur("description")}
-            placeholder="Briefly describe what you need — your business, the problem, and what you'd like to improve."
-            aria-invalid={descriptionError ? "true" : undefined}
-            aria-describedby={descriptionError ? "description-error" : undefined}
-            className="w-full resize-none rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-sm text-white outline-none focus:border-cyan-400/60"
-          />
-          {descriptionError && (
-            <p id="description-error" className="mt-2 text-sm text-zinc-400">
-              {descriptionError}
             </p>
           )}
         </div>
@@ -196,7 +225,7 @@ export function ContactForm() {
           disabled={submitting}
           className="mt-2 rounded-full bg-white px-7 py-3 text-sm font-medium text-black transition hover:scale-105 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
         >
-          {submitting ? "Sending…" : "Send Enquiry"}
+          {submitting ? "Sending…" : "Request a demo"}
         </button>
       </form>
     </Card>

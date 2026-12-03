@@ -75,7 +75,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
               );
             })}
             <Button href="/contact" variant="primary" className="mt-4">
-              Get in Touch
+              Request a demo
             </Button>
           </nav>
         </motion.div>

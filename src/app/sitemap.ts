@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 const BASE_URL = "https://company.sundram.tech";
-const ROUTES = ["/", "/solutions", "/about", "/contact"];
+const ROUTES = ["/", "/flint", "/about", "/contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return ROUTES.map((route) => ({

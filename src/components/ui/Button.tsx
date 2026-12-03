@@ -19,7 +19,8 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 
 export function Button({ href, children, variant = "primary", className = "", ...rest }: ButtonProps) {
   const classes = `${VARIANT_CLASSES[variant]} ${className}`.trim();
-  const isInternal = href.startsWith("/");
+  // Files in /public (the sample report) are plain downloads, not pages for the router.
+  const isInternal = href.startsWith("/") && !href.endsWith(".pdf");
 
   if (isInternal) {
     return (

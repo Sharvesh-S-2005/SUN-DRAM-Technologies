@@ -10,11 +10,11 @@ export function ContactHeader() {
         <FadeIn>
           <Eyebrow>CONTACT</Eyebrow>
           <h1 className="mt-4 text-5xl font-semibold tracking-[-0.04em] text-white sm:text-6xl">
-            Tell us what you&apos;re trying to fix.
+            What would you like FLINT to work out?
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-zinc-400">
-            Share your phone number and a short description of your requirement. We review every enquiry
-            directly and respond with a practical assessment.
+            Describe one question your team asks or one plan you prepare regularly. Tell us where the records live
+            today so we can prepare a relevant demo.
           </p>
         </FadeIn>
       </Container>

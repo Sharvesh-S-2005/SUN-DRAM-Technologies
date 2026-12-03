@@ -134,11 +134,15 @@ export function LeadsTable({ initialLeads }: { initialLeads: Enquiry[] }) {
                   <td className="whitespace-nowrap px-4 py-3 text-zinc-400">{formatIst(lead.created_at)}</td>
                   <td className="px-4 py-3 text-white">{lead.name || "—"}</td>
                   <td className="whitespace-nowrap px-4 py-3">
-                    <a href={`tel:${lead.phone}`} className="text-cyan-300 hover:underline">
-                      {lead.phone}
-                    </a>
+                    {lead.phone ? (
+                      <a href={`tel:${lead.phone}`} className="text-cyan-300 hover:underline">
+                        {lead.phone}
+                      </a>
+                    ) : (
+                      <span className="text-zinc-500">—</span>
+                    )}
                   </td>
-                  <td className="max-w-md px-4 py-3 text-zinc-300">{lead.description}</td>
+                  <td className="max-w-md whitespace-pre-line px-4 py-3 text-zinc-300">{lead.description}</td>
                   <td className="px-4 py-3">
                     <select
                       value={lead.status}

@@ -1,8 +1,7 @@
 import { Hero } from "@/components/sections/home/Hero";
 import { Problem } from "@/components/sections/home/Problem";
 import { Approach } from "@/components/sections/home/Approach";
-import { SolutionsPreview } from "@/components/sections/home/SolutionsPreview";
-import { Credentials } from "@/components/sections/home/Credentials";
+import { Examples } from "@/components/sections/home/Examples";
 import { ClosingCta } from "@/components/sections/shared/ClosingCta";
 import { OrganizationJsonLd } from "@/components/sections/home/OrganizationJsonLd";
 
@@ -13,12 +12,11 @@ export default function Home() {
       <Hero />
       <Problem />
       <Approach />
-      <SolutionsPreview />
-      <Credentials />
+      <Examples />
       <ClosingCta
-        heading="Tell us what slows your business down."
-        body="Share a short description of your operations and we will respond with a clear view of what can be improved, what it would take, and where to begin."
-        ctaLabel="Start a Conversation"
+        heading="What takes your team an afternoon to prepare?"
+        body="Bring one recurring question, spreadsheet report or planning task. We’ll use it to shape a FLINT demo for your team."
+        ctaLabel="Request a demo"
         ctaHref="/contact"
       />
     </>

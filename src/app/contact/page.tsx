@@ -6,8 +6,8 @@ import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: "Speak to SUN-DRAM Technologies about your operational software requirements. Call +91 63697 66990.",
+  title: { absolute: "Request a FLINT Demo" },
+  description: "Tell SUN-DRAM Technologies one question your team asks or one plan you prepare regularly, and we will prepare a FLINT demo around it.",
 };
 
 export default function ContactPage() {
@@ -16,7 +16,7 @@ export default function ContactPage() {
       <ContactHeader />
       <Section className="pt-0 pb-32">
         <Container size="lg">
-          <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
+          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
             <div className="order-2 lg:order-1">
               <ContactChannels />
             </div>

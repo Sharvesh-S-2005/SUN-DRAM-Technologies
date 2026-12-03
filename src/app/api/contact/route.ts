@@ -6,6 +6,8 @@ import { getClientIp, hashIp, isRateLimited } from "@/lib/rate-limit";
 export async function POST(request: Request) {
   let body: {
     name?: unknown;
+    email?: unknown;
+    organisation?: unknown;
     phone?: unknown;
     description?: unknown;
     company_website?: unknown;
@@ -24,10 +26,12 @@ export async function POST(request: Request) {
   }
 
   const name = typeof body.name === "string" ? body.name.trim() : "";
+  const email = typeof body.email === "string" ? body.email.trim() : "";
+  const organisation = typeof body.organisation === "string" ? body.organisation.trim() : "";
   const phone = typeof body.phone === "string" ? body.phone.trim() : "";
   const description = typeof body.description === "string" ? body.description.trim() : "";
 
-  const errors = validateContactForm({ name, phone, description, company_website: "" });
+  const errors = validateContactForm({ name, email, organisation, phone, description, company_website: "" });
   if (Object.keys(errors).length > 0) {
     return NextResponse.json({ success: false, error: "Please check the fields and try again." }, { status: 400 });
   }
@@ -39,7 +43,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: false, error: "Too many submissions. Please try again later." }, { status: 429 });
   }
 
-  const normalizedPhone = normalizePhone(phone).replace(/^\+/, "");
+  // Phone is optional now. The enquiries table has no email or organisation column, so both travel at the
+  // top of the description; the table and the admin page work unchanged.
+  const normalizedPhone = phone ? normalizePhone(phone).replace(/^\+/, "") : "";
+  const stored = `Organisation: ${organisation}\nEmail: ${email}\n\n${description}`;
   const userAgent = (request.headers.get("user-agent") ?? "").slice(0, 255);
 
   try {
@@ -47,7 +54,7 @@ export async function POST(request: Request) {
     const { error } = await client.from("enquiries").insert({
       name: name || null,
       phone: normalizedPhone,
-      description,
+      description: stored,
       status: "new",
       source_page: "/contact",
       ip_hash: ipHash,

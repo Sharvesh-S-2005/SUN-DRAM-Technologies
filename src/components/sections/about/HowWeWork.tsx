@@ -1,60 +1,61 @@
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
+import { Card } from "@/components/ui/Card";
+import { DataTable } from "@/components/ui/DataTable";
 import { FadeIn } from "@/components/motion/FadeIn";
-
-const STEPS = [
-  {
-    title: "Discover",
-    body: "We study your current operations, document existing workflows, and identify where time, accuracy, and money are being lost.",
-  },
-  {
-    title: "Design",
-    body: "We define the system architecture, module scope, and delivery plan, with the commercial and time commitment stated clearly upfront.",
-  },
-  {
-    title: "Deliver",
-    body: "We build and deploy in defined stages, so value arrives early and the system is validated against reality as it grows.",
-  },
-  {
-    title: "Support",
-    body: "We migrate your records, train your team, and remain available as your operations evolve.",
-  },
-];
+import { HAND_TALLY, SAMPLES } from "@/content/samples";
 
 export function HowWeWork() {
+  const ranking = SAMPLES.hackathons;
+
   return (
     <Section>
       <Container size="xl">
-        <FadeIn className="max-w-2xl">
+        <FadeIn className="max-w-3xl">
           <Eyebrow>HOW WE WORK</Eyebrow>
           <h2 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
-            A defined path from first conversation to working system.
+            How we work with a pilot team.
           </h2>
+          <p className="mt-6 text-lg leading-8 text-zinc-400">
+            We start with one recurring task and agree on what a useful result looks like. Together we identify the
+            records it needs, run it in FLINT and compare the output with the team&apos;s own answer. That comparison
+            tells us what works and what needs improving.
+          </p>
         </FadeIn>
 
-        <div className="relative mt-14 flex flex-col gap-10 lg:flex-row lg:gap-6" role="list">
-          <div
-            className="absolute left-4 top-0 h-full w-px bg-white/10 lg:left-0 lg:top-4 lg:h-px lg:w-full"
-            aria-hidden="true"
-          />
-          {STEPS.map((step, index) => (
-            <FadeIn
-              key={step.title}
-              delay={index * 0.1}
-              className="relative flex-1 pl-12 lg:pl-0 lg:pt-12"
-            >
-              <div
-                role="listitem"
-                className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-full border border-cyan-300 bg-cyan-300/20 text-cyan-300 lg:left-1/2 lg:-translate-x-1/2"
-              >
-                <span className="text-[0.65rem]">0{index + 1}</span>
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          <FadeIn className="min-w-0">
+            <Card className="h-full !p-6 sm:!p-8">
+              <div className="flex items-center justify-between gap-4">
+                <h3 className="text-xl font-semibold text-white">A tutor&apos;s hand-checked list</h3>
+                <span className="shrink-0 rounded-full border border-white/15 px-3 py-1 text-xs text-zinc-400">Sample data</span>
               </div>
-              <h3 className="text-xl font-semibold text-white lg:text-center">{step.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-zinc-400 lg:text-center">{step.body}</p>
-            </FadeIn>
-          ))}
+              <p className="mt-3 text-sm leading-6 text-zinc-400">Distinct hackathons per student, counted from the entry sheet.</p>
+              <div className="mt-4">
+                <DataTable columns={HAND_TALLY.columns} rows={HAND_TALLY.rows} caption="Hand-checked hackathon participation" />
+              </div>
+            </Card>
+          </FadeIn>
+          <FadeIn delay={0.1} className="min-w-0">
+            <Card className="h-full !p-6 sm:!p-8">
+              <div className="flex items-center justify-between gap-4">
+                <h3 className="text-xl font-semibold text-white">FLINT&apos;s ranking</h3>
+                <span className="shrink-0 rounded-full border border-white/15 px-3 py-1 text-xs text-zinc-400">Sample data</span>
+              </div>
+              <p className="mt-3 text-sm leading-6 text-zinc-400">
+                <span className="text-zinc-500">Read as:</span> {ranking.readAs}
+              </p>
+              <div className="mt-4">
+                <DataTable columns={ranking.columns} rows={ranking.rows} caption="FLINT's hackathon ranking" />
+              </div>
+            </Card>
+          </FadeIn>
         </div>
+        <p className="mt-4 max-w-3xl text-sm leading-6 text-zinc-500">
+          In this demonstration the two lists agree. With a pilot team&apos;s real records, any row where they differ is
+          what we look at first.
+        </p>
       </Container>
     </Section>
   );

@@ -19,11 +19,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://company.sundram.tech"),
   title: {
-    default: "SUN-DRAM Technologies — Building Software That Helps Businesses Run Better",
+    default: "SUN-DRAM Technologies — Creators of FLINT",
     template: "%s — SUN-DRAM Technologies",
   },
   description:
-    "We build centralised ERP, inventory, payroll, LMS, and AI systems for businesses. MSME registered and government accelerated.",
+    "SUN-DRAM Technologies builds FLINT: ask a question about your organisation's data in plain language and get a report or a plan as PDF or Excel.",
   openGraph: {
     siteName: "SUN-DRAM Technologies",
     type: "website",

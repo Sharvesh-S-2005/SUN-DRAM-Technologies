@@ -4,7 +4,7 @@ export function OrganizationJsonLd() {
     "@type": "Organization",
     name: "SUN-DRAM Technologies",
     url: "https://company.sundram.tech",
-    description: "We build centralised ERP, inventory, payroll, LMS, and AI systems for businesses.",
+    description: "Creators of FLINT, software for reporting and planning with your organisation's data.",
     contactPoint: {
       "@type": "ContactPoint",
       telephone: "+91-63697-66990",

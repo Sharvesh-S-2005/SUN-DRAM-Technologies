@@ -34,7 +34,9 @@ export function ContactChannels() {
         </a>
       </Card>
 
-      <p className="px-2 text-sm text-zinc-500">We typically respond within one business day.</p>
+      <p className="px-2 text-sm text-zinc-500">
+        Prefer to write or call? These reach us directly. We typically respond within one business day.
+      </p>
     </div>
   );
 }
