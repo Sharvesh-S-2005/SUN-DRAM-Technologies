@@ -17,9 +17,10 @@ export function Navbar() {
         <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-6 py-4 sm:px-10 lg:px-16">
           <Link
             href="/"
+            aria-label="SUN-DRAM Technologies, home"
             className="text-sm font-semibold uppercase tracking-[0.35em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60 rounded"
           >
-            SUN-DRAM
+            SUN-DRAM <span className="hidden sm:inline">Technologies</span>
           </Link>
 
           <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
@@ -45,7 +46,7 @@ export function Navbar() {
 
           <div className="hidden md:block">
             <Button href="/contact" variant="primary">
-              Get in Touch
+              Request a demo
             </Button>
           </div>
 
