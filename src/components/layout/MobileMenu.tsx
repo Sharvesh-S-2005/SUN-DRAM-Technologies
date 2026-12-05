@@ -4,7 +4,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/Button";
-import { NAV_LINKS } from "@/lib/nav";
+import { NAV_LINKS, FLINT_APP_URL } from "@/lib/nav";
 
 type MobileMenuProps = {
   open: boolean;
@@ -88,9 +88,14 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
                 </motion.div>
               );
             })}
-            <Button href="/contact" variant="primary" className="mt-2 self-start">
-              Request a demo
-            </Button>
+            <div className="mt-2 flex flex-wrap gap-3">
+              <Button href="/contact" variant="primary">
+                Request a demo
+              </Button>
+              <Button href={FLINT_APP_URL} variant="secondary">
+                Try FLINT
+              </Button>
+            </div>
           </nav>
         </motion.div>
       )}
