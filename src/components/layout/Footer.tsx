@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { FLINT_LINKS, INDUSTRY_LINKS } from "@/lib/nav";
+import { FLINT_APP_URL, FLINT_LINKS, INDUSTRY_LINKS } from "@/lib/nav";
 
 const GROUPS = [
-  { title: "Product", links: [{ label: "FLINT", href: "/flint" }, ...FLINT_LINKS.slice(1)] },
+  { title: "Product", links: [{ label: "FLINT", href: "/flint" }, ...FLINT_LINKS.slice(1), { label: "Try FLINT", href: FLINT_APP_URL }] },
   { title: "Industries", links: INDUSTRY_LINKS },
   {
     title: "Company",
@@ -31,9 +31,15 @@ export function Footer() {
             <ul className="mt-4 flex flex-col gap-3">
               {group.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="transition hover:text-white">
-                    {link.label}
-                  </Link>
+                  {link.href.startsWith("/") ? (
+                    <Link href={link.href} className="transition hover:text-white">
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <a href={link.href} className="transition hover:text-white">
+                      {link.label}
+                    </a>
+                  )}
                 </li>
               ))}
               {group.title === "Company" && (

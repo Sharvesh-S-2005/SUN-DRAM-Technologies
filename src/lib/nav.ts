@@ -2,6 +2,9 @@ import { INDUSTRIES } from "@/content/plans";
 
 export type NavItem = { label: string; href: string; children?: { label: string; href: string }[] };
 
+/** Where the product itself lives. "Try FLINT" goes here from every page. */
+export const FLINT_APP_URL = "https://flint.sundram.tech/";
+
 export const FLINT_LINKS = [
   { label: "Product overview", href: "/flint" },
   { label: "FLINT AI DB", href: "/flint/ai-db" },

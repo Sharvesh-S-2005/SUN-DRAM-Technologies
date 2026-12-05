@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { MobileMenu } from "@/components/layout/MobileMenu";
-import { NAV_LINKS } from "@/lib/nav";
+import { NAV_LINKS, FLINT_APP_URL } from "@/lib/nav";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -64,8 +64,11 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="hidden md:block">
-            <Button href="/contact" variant="primary">
+          <div className="hidden items-center gap-3 md:flex">
+            <Button href={FLINT_APP_URL} variant="secondary" className="!px-5 !py-2.5">
+              Try FLINT
+            </Button>
+            <Button href="/contact" variant="primary" className="!px-5 !py-2.5">
               Request a demo
             </Button>
           </div>
