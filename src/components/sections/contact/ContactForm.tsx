@@ -289,7 +289,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="mt-2 rounded-full bg-[linear-gradient(135deg,#f3e0ad_0%,#cfa95f_52%,#e9cf90_100%)] px-7 py-3 text-sm font-semibold text-black shadow-[0_8px_30px_rgba(201,164,92,0.28)] transition hover:scale-105 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
+          className="mt-2 rounded-full bg-[linear-gradient(135deg,#f3e0ad_0%,#cfa95f_52%,#e9cf90_100%)] px-7 py-3 text-sm font-semibold text-[#000] shadow-[0_8px_30px_rgba(201,164,92,0.28)] transition hover:scale-105 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
         >
           {submitting ? "Sending…" : "Send enquiry"}
         </button>
