@@ -33,6 +33,9 @@ export const metadata: Metadata = {
   },
 };
 
+const THEME_BEFORE_PAINT =
+  "try{if(localStorage.getItem('sundram-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -42,7 +45,12 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        {/* Before the first paint, so a visitor who chose the bright theme never sees a dark flash. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_BEFORE_PAINT }} />
+      </head>
       <body className="flex min-h-full flex-col bg-black text-white">
         <MotionProvider>
           <Background />

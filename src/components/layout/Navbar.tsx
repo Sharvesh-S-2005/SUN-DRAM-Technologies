@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { MobileMenu } from "@/components/layout/MobileMenu";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { NAV_LINKS, FLINT_APP_URL } from "@/lib/nav";
 
 export function Navbar() {
@@ -65,6 +66,7 @@ export function Navbar() {
           </nav>
 
           <div className="hidden items-center gap-3 md:flex">
+            <ThemeToggle />
             <Button href={FLINT_APP_URL} variant="secondary" className="!px-5 !py-2.5">
               Try FLINT
             </Button>
@@ -73,6 +75,8 @@ export function Navbar() {
             </Button>
           </div>
 
+          <div className="flex items-center gap-2 md:hidden">
+            <ThemeToggle />
           <button
             type="button"
             className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-white md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60"
@@ -95,6 +99,7 @@ export function Navbar() {
               )}
             </svg>
           </button>
+          </div>
         </div>
       </header>
 

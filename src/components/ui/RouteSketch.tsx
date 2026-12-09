@@ -17,7 +17,7 @@ export function RouteSketch() {
         {rounds.map((round, index) => {
           const path = stops.filter((stop) => stop.van === round.van).sort((a, b) => a.n - b.n);
           const points = [depot, ...path, depot].map((point) => `${x(point.lon)},${y(point.lat)}`).join(" ");
-          return <polyline key={round.van} points={points} fill="none" stroke="#22d3ee" strokeOpacity={0.75 - index * 0.2} strokeWidth="1.5" strokeDasharray={DASHES[index]} />;
+          return <polyline key={round.van} points={points} fill="none" stroke="var(--color-cyan-400, #22d3ee)" strokeOpacity={0.75 - index * 0.2} strokeWidth="1.5" strokeDasharray={DASHES[index]} />;
         })}
         {stops.map((stop) => (
           <g key={stop.stop}>

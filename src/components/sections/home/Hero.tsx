@@ -29,7 +29,7 @@ export function Hero() {
         aria-hidden="true"
       >
         <svg viewBox="0 0 1200 800" className="h-full w-full opacity-60">
-          <g stroke="rgba(34,211,238,0.28)" strokeWidth="1">
+          <g stroke="rgba(34,211,238,0.28)" strokeWidth="1" fill="none">
             <path d="M120 180 C300 80, 480 120, 620 260 S900 420, 1080 320" />
             <path d="M170 600 C320 470, 470 480, 610 590 S930 700, 1100 550" />
             <path d="M250 120 L380 280" />
