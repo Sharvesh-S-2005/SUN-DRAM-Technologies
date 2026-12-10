@@ -1,4 +1,4 @@
-import { EmailLink } from "@/components/ui/EmailLink";
+import { EmailAddress, EmailLink } from "@/components/ui/EmailLink";
 import { Card } from "@/components/ui/Card";
 import { PhoneIcon, EnvelopeIcon } from "@/components/sections/contact/icons";
 
@@ -22,8 +22,7 @@ export function ContactChannels() {
 
       <Card className="!p-6">
         <EmailLink className="flex items-center gap-4">
-          {(address) => (
-            <>
+
           <span
             aria-hidden="true"
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-cyan-400/30 bg-cyan-400/10 text-cyan-300"
@@ -32,11 +31,9 @@ export function ContactChannels() {
           </span>
           <span>
             <span className="block text-xs uppercase tracking-[0.3em] text-zinc-500">Email us</span>
-            <span className="block text-lg text-white">{address}</span>
+            <EmailAddress className="block text-lg text-white" />
           </span>
-                    </>
-          )}
-        </EmailLink>
+                </EmailLink>
       </Card>
 
       <p className="px-2 text-sm text-zinc-500">
