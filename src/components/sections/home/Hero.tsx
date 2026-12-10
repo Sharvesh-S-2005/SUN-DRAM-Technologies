@@ -1,5 +1,6 @@
 "use client";
 
+import { FlintLogo } from "@/components/ui/FlintLogo";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useState } from "react";
@@ -62,7 +63,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
           >
-            <span aria-hidden="true" className="h-px w-8 shrink-0 bg-gold" />
+            <FlintLogo size={36} />
             FLINT by SUN-DRAM
           </motion.p>
           <motion.h1

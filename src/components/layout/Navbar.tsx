@@ -1,5 +1,6 @@
 "use client";
 
+import { FlintLogo } from "@/components/ui/FlintLogo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -69,7 +70,10 @@ export function Navbar() {
           <div className="hidden items-center gap-3 md:flex">
             <ThemeToggle />
             <Button href={FLINT_APP_URL} variant="secondary" className="!px-5 !py-2.5">
-              Try FLINT
+              <span className="inline-flex items-center gap-2">
+                <FlintLogo size={22} />
+                Try FLINT
+              </span>
             </Button>
             <Button href="/contact" variant="primary" className="!px-5 !py-2.5">
               Request a demo
