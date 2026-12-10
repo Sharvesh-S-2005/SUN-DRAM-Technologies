@@ -1,5 +1,6 @@
 "use client";
 
+import { FlintLogo } from "@/components/ui/FlintLogo";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect } from "react";
@@ -93,7 +94,10 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
                 Request a demo
               </Button>
               <Button href={FLINT_APP_URL} variant="secondary">
-                Try FLINT
+                <span className="inline-flex items-center gap-2">
+                  <FlintLogo size={22} />
+                  Try FLINT
+                </span>
               </Button>
             </div>
           </nav>

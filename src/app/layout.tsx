@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 };
 
 const THEME_BEFORE_PAINT =
-  "try{if(localStorage.getItem('sundram-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}";
+  "try{if(sessionStorage.getItem('sundram-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}";
 
 export default function RootLayout({
   children,
@@ -48,7 +48,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Before the first paint, so a visitor who chose the bright theme never sees a dark flash. */}
+        {/* Before the first paint, so a reload during a visit in the bright theme shows no dark flash. A new visit opens dark. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_BEFORE_PAINT }} />
       </head>
       <body className="flex min-h-full flex-col bg-black text-white">

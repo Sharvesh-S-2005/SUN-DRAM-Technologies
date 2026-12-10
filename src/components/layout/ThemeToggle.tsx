@@ -13,7 +13,7 @@ function subscribe(onChange: () => void) {
 
 const isLight = () => document.documentElement.getAttribute("data-theme") === "light";
 
-/** Dark is the site's own look and the default. The choice is kept in this browser only. */
+/** Every visit opens dark, the site's own look. A switch to bright lasts for that visit only, so the next visit opens dark again. */
 export function ThemeToggle() {
   const light = useSyncExternalStore(subscribe, isLight, () => false);
 
@@ -22,7 +22,7 @@ export function ThemeToggle() {
     if (next === "light") document.documentElement.setAttribute("data-theme", "light");
     else document.documentElement.removeAttribute("data-theme");
     try {
-      localStorage.setItem(KEY, next);
+      sessionStorage.setItem(KEY, next);
     } catch {
       // A private window: the choice lasts for this visit.
     }

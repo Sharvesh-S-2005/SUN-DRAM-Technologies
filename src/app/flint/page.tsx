@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { FlintLogo } from "@/components/ui/FlintLogo";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Card } from "@/components/ui/Card";
@@ -49,6 +50,7 @@ export default function FlintPage() {
       <Section className="pb-12 pt-20">
         <Container size="xl">
           <FadeIn className="max-w-4xl">
+            <FlintLogo size={64} className="mb-6" />
             <Eyebrow>FLINT</Eyebrow>
             <h1 className="mt-4 text-5xl font-semibold tracking-[-0.04em] text-white sm:text-6xl">
               One workspace for operational reporting and planning.

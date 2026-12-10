@@ -5,6 +5,8 @@
   --foreground: #f5f5f5;
   /* The third colour: an antique gold, kept to hairlines and a few frames. */
   --gold: #dcbc73;
+  /* A violet beside the cyan and the gold: the glows, the hero's dots, a hairline under the header. */
+  --iris: #a78bfa;
 }
 
 /* The bright theme. The pages are written in Tailwind's own colour names (white text, zinc greys, cyan accents on black),
@@ -12,35 +14,53 @@
    deepen so they still read on a light page. Dark is the default and is untouched. Chosen with the switch in the header. */
 :root[data-theme="light"] {
   color-scheme: light;
-  --background: #f4f7f9;
-  --foreground: #0b1220;
-  --gold: #a17a1f;
-  --color-white: #0b1220;
-  --color-black: #f7f9fb;
-  --color-zinc-100: #111827;
-  --color-zinc-200: #1f2937;
-  --color-zinc-300: #334155;
-  --color-zinc-400: #475569;
-  --color-zinc-500: #64748b;
-  --color-cyan-100: #155e75;
-  --color-cyan-200: #155e75;
-  --color-cyan-300: #0e7490;
-  --color-cyan-400: #0891b2;
+  --background: #e3eaf1;
+  --foreground: #070d18;
+  --gold: #8f6a14;
+  --iris: #6d28d9;
+  --color-white: #070d18;
+  --color-black: #e3eaf1;
+  --color-zinc-100: #0f172a;
+  --color-zinc-200: #111827;
+  --color-zinc-300: #1e293b;
+  --color-zinc-400: #334155;
+  --color-zinc-500: #475569;
+  --color-cyan-100: #0e4f63;
+  --color-cyan-200: #0e4f63;
+  --color-cyan-300: #0b5f78;
+  --color-cyan-400: #0784a3;
   --color-cyan-950: #ecfeff;
 }
 
-/* Panels are a faint white film on black; on paper the same film would be a grey smudge, so there they are white. */
+/* Panels are a faint white film on black; on paper the same film would be a grey smudge, so there they are solid white
+   and lifted off the page by a shadow. */
 :root[data-theme="light"] .bg-white\/5,
 :root[data-theme="light"] .bg-white\/10,
 :root[data-theme="light"] .bg-white\/\[0\.04\] {
-  background-color: rgba(255, 255, 255, 0.86);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 14px 34px rgba(15, 23, 42, 0.06);
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1), 0 18px 44px rgba(15, 23, 42, 0.12);
+}
+
+/* Fields are white on the tinted page; hairlines that were a tenth of white become a firm grey line. */
+:root[data-theme="light"] .bg-black\/30,
+:root[data-theme="light"] .bg-black\/40,
+:root[data-theme="light"] .bg-black\/95 {
+  background-color: #ffffff;
+}
+:root[data-theme="light"] .border-white\/5,
+:root[data-theme="light"] .border-white\/10 {
+  border-color: rgba(15, 23, 42, 0.2);
+}
+:root[data-theme="light"] .border-white\/15,
+:root[data-theme="light"] .border-white\/20 {
+  border-color: rgba(15, 23, 42, 0.3);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-gold: var(--gold);
+  --color-iris: var(--iris);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

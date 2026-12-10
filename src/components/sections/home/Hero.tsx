@@ -1,5 +1,6 @@
 "use client";
 
+import { FlintLogo } from "@/components/ui/FlintLogo";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useState } from "react";
@@ -31,13 +32,13 @@ export function Hero() {
         <svg viewBox="0 0 1200 800" className="h-full w-full opacity-60">
           <g stroke="rgba(34,211,238,0.28)" strokeWidth="1" fill="none">
             <path d="M120 180 C300 80, 480 120, 620 260 S900 420, 1080 320" />
-            <path d="M170 600 C320 470, 470 480, 610 590 S930 700, 1100 550" />
+            <path d="M170 600 C320 470, 470 480, 610 590 S930 700, 1100 550" stroke="rgba(167,139,250,0.34)" />
             <path d="M250 120 L380 280" />
             <path d="M760 140 L900 260" />
             <path d="M520 420 L720 520" />
           </g>
           {[...Array(18)].map((_, index) => (
-            <circle key={index} cx={120 + index * 60} cy={120 + ((index * 37) % 280)} r="3" fill="#22d3ee" opacity="0.95" />
+            <circle key={index} cx={120 + index * 60} cy={120 + ((index * 37) % 280)} r="3" fill={index % 3 === 1 ? "#a78bfa" : "#22d3ee"} opacity="0.95" />
           ))}
         </svg>
       </motion.div>
@@ -62,7 +63,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
           >
-            <span aria-hidden="true" className="h-px w-8 shrink-0 bg-gold" />
+            <FlintLogo size={36} />
             FLINT by SUN-DRAM
           </motion.p>
           <motion.h1

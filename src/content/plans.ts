@@ -70,7 +70,7 @@ export const INDUSTRIES = [
   { slug: "e-commerce", name: "E-commerce", line: "Fit a dispatch manifest into fewer vans." },
 ] as const;
 
-export const INTERESTS = ["A FLINT demo", "Connecting my database", "Embedding the API", "An ERP design preview"] as const;
+export const INTERESTS = ["A FLINT demo", "Connecting my database", "Embedding the API", "The PQC edition", "An ERP design preview"] as const;
 
 /** A link into the enquiry form with the interest, industry and an editable first line already chosen. */
 export function contactHref(options: { interest?: (typeof INTERESTS)[number]; industry?: string; topic?: string } = {}): string {
