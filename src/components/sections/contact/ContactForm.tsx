@@ -97,7 +97,7 @@ export function ContactForm() {
     } catch {
       setStatus("error");
       setErrorMessage(
-        "We couldn't send your enquiry. Please try again, or write to founder@sundram.tech.",
+        `We couldn't send your enquiry. Please try again, or write to ${["founder", "sundram.tech"].join("@")}.`,
       );
     }
   }

@@ -1,3 +1,4 @@
+import { EmailLink } from "@/components/ui/EmailLink";
 import Link from "next/link";
 import { FLINT_APP_URL, FLINT_LINKS, INDUSTRY_LINKS } from "@/lib/nav";
 
@@ -44,9 +45,7 @@ export function Footer() {
               ))}
               {group.title === "Company" && (
                 <li>
-                  <a href="mailto:founder@sundram.tech" className="transition hover:text-white">
-                    founder@sundram.tech
-                  </a>
+                  <EmailLink className="transition hover:text-white" />
                 </li>
               )}
             </ul>
