@@ -16,6 +16,19 @@ export const metadata: Metadata = {
 };
 
 const BOX = "rounded-2xl border border-white/10 bg-white/5 px-5 py-4";
+
+const EDITION_STANDARD = [
+  "Passwords kept only as salted hashes; repeated wrong attempts lock the name for a while.",
+  "Each customer's space is separate from every other. The language model is never sent your rows.",
+  "Tables and results are kept in the database as they are.",
+  "Every instruction is recorded with who asked and when.",
+];
+const EDITION_PQC = [
+  "Everything in the standard edition.",
+  "Every stored row and result is encrypted with AES-256 before it reaches the database. Each customer has its own key, kept only in a form sealed with X25519 and ML-KEM-768.",
+  "Each result is signed with ML-DSA-65, so it can be checked later that it came from FLINT and was not altered.",
+  "Backups are sealed with X25519 and ML-KEM-768, then AES-256.",
+];
 const SOURCES = ["PostgreSQL", "MySQL", "MariaDB", "SQL Server", "Oracle", "MongoDB", "SQLite", "Rows as JSON over HTTPS"];
 
 const CONNECTIONS = [
@@ -253,6 +266,63 @@ export default function AiDbPage() {
           <div className="mt-10">
             <Button href={contactHref({ interest: "Embedding the API" })} variant="primary">
               Request an API walkthrough
+            </Button>
+          </div>
+        </Container>
+      </Section>
+
+      <Section>
+        <Container>
+          <FadeIn className="max-w-3xl">
+            <Eyebrow>Security</Eyebrow>
+            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-white md:text-5xl">
+              Two editions: standard, and PQC
+            </h2>
+            <p className="mt-6 text-lg leading-8 text-zinc-400">
+              Every space gets the standard edition. The PQC edition is for organisations, such as banks, that must
+              keep records safe for many years. PQC is post-quantum cryptography: methods chosen to stay sound even
+              against a future large quantum computer.
+            </p>
+          </FadeIn>
+
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            <FadeIn className="min-w-0">
+              <Card className="h-full">
+                <h3 className="text-2xl font-semibold tracking-[-0.02em] text-white">Standard edition</h3>
+                <p className="mt-2 text-sm text-zinc-500">For schools, colleges and most businesses</p>
+                <ul className="mt-6 space-y-4 text-base leading-7 text-zinc-300">
+                  {EDITION_STANDARD.map((line) => (
+                    <li key={line} className={BOX}>
+                      {line}
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            </FadeIn>
+            <FadeIn delay={0.1} className="min-w-0">
+              <Card className="h-full !border-iris/50">
+                <h3 className="text-2xl font-semibold tracking-[-0.02em] text-white">PQC edition</h3>
+                <p className="mt-2 text-sm text-zinc-500">On request, for banks and other long-retention records</p>
+                <ul className="mt-6 space-y-4 text-base leading-7 text-zinc-300">
+                  {EDITION_PQC.map((line) => (
+                    <li key={line} className={BOX}>
+                      {line}
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            </FadeIn>
+          </div>
+
+          <p className="mt-8 max-w-3xl text-sm leading-6 text-zinc-500">
+            These are standard published algorithms (NIST FIPS 203 and FIPS 204) from an established library; we have
+            not invented any. The PQC edition has not yet been reviewed by an outside security firm, and we hold no
+            security certification.
+          </p>
+
+          <div className="mt-10">
+            <Button href={contactHref({ interest: "The PQC edition" })} variant="primary">
+              Ask about the PQC edition
             </Button>
           </div>
         </Container>
