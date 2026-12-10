@@ -5,6 +5,11 @@
   --foreground: #f5f5f5;
   /* The third colour: an antique gold, kept to hairlines and a few frames. */
   --gold: #dcbc73;
+  /* A violet beside the cyan and the gold: the glows, the factory drawing, a few hairlines. */
+  --iris: #a78bfa;
+  --factory-a: rgba(34, 211, 238, 0.5);
+  --factory-b: rgba(167, 139, 250, 0.62);
+  --factory-fill: rgba(167, 139, 250, 0.045);
 }
 
 /* The bright theme. The pages are written in Tailwind's own colour names (white text, zinc greys, cyan accents on black),
@@ -15,6 +20,10 @@
   --background: #e3eaf1;
   --foreground: #070d18;
   --gold: #8f6a14;
+  --iris: #6d28d9;
+  --factory-a: rgba(7, 132, 163, 0.55);
+  --factory-b: rgba(109, 40, 217, 0.5);
+  --factory-fill: rgba(109, 40, 217, 0.04);
   --color-white: #070d18;
   --color-black: #e3eaf1;
   --color-zinc-100: #0f172a;
@@ -57,6 +66,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-gold: var(--gold);
+  --color-iris: var(--iris);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
