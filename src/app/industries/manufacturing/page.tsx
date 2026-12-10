@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import { IndustryPage } from "@/components/sections/shared/IndustryPage";
 import { Card } from "@/components/ui/Card";
 import { Gantt } from "@/components/ui/Gantt";
@@ -7,10 +8,12 @@ import { SampleTag } from "@/components/ui/SampleTag";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { PUMP_SCHEDULE } from "@/content/plans";
 
-export const metadata: Metadata = {
-  title: { absolute: "FLINT for Manufacturing — Machine Schedules from Work Orders" },
-  description: "Sequence work orders across shared machines: a machine-wise schedule, start and finish times for each operation, and the batch completion time.",
-};
+export const metadata: Metadata = seo({
+  title: "FLINT for Manufacturing — Machine Schedules from Work Orders",
+  description:
+    "Sequence work orders across shared machines: a machine-wise schedule, start and finish times for each operation, and the batch completion time.",
+  path: "/industries/manufacturing",
+});
 
 export default function ManufacturingPage() {
   const plan = PUMP_SCHEDULE;

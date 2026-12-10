@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import { IndustryPage } from "@/components/sections/shared/IndustryPage";
 import { Card } from "@/components/ui/Card";
 import { Gantt } from "@/components/ui/Gantt";
@@ -6,10 +7,12 @@ import { SampleTag } from "@/components/ui/SampleTag";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { TEST_SCHEDULE } from "@/content/plans";
 
-export const metadata: Metadata = {
-  title: { absolute: "FLINT for IT Planning — Release Testing on Shared Environments" },
-  description: "A proposed pilot: schedule dependent release tests across shared environments and produce a booking plan for the release manager to review.",
-};
+export const metadata: Metadata = seo({
+  title: "FLINT for IT Planning — Release Tests on Shared Environments",
+  description:
+    "A proposed pilot: schedule dependent release tests across shared environments and produce a booking plan for the release manager to review.",
+  path: "/industries/it-planning",
+});
 
 export default function ItPlanningPage() {
   const plan = TEST_SCHEDULE;

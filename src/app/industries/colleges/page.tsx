@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import { IndustryPage } from "@/components/sections/shared/IndustryPage";
 import { Card } from "@/components/ui/Card";
 import { CapacityBar } from "@/components/ui/CapacityBar";
@@ -9,10 +10,12 @@ import { FadeIn } from "@/components/motion/FadeIn";
 import { LAB_ALLOCATION } from "@/content/plans";
 import { SAMPLES } from "@/content/samples";
 
-export const metadata: Metadata = {
-  title: { absolute: "FLINT for Colleges — Lab Allocation and Faculty Reports" },
-  description: "Allocate a cohort across labs with different capacities, and answer recurring faculty questions from the same records.",
-};
+export const metadata: Metadata = seo({
+  title: "FLINT for Colleges — Lab Allocation and Faculty Reports",
+  description:
+    "Allocate a cohort across labs with different capacities, and answer recurring faculty questions from the same student records, with FLINT.",
+  path: "/industries/colleges",
+});
 
 export default function CollegesPage() {
   const plan = LAB_ALLOCATION;

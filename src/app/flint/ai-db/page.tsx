@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { FLINT_AI_DB_PRODUCT, breadcrumbs, seo } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -9,11 +11,12 @@ import { SampleTag } from "@/components/ui/SampleTag";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { contactHref, DISPATCH_MANIFEST } from "@/content/plans";
 
-export const metadata: Metadata = {
-  title: { absolute: "FLINT AI DB — PostgreSQL-Based Data and Query Layer" },
+export const metadata: Metadata = seo({
+  title: "FLINT AI DB — PostgreSQL-Based Data and Query Layer",
   description:
-    "Built by SUN-DRAM on PostgreSQL, FLINT AI DB brings together private data spaces, source connections, plain-language requests and a record of how each request was handled.",
-};
+    "FLINT AI DB by SUN-DRAM: private data spaces on PostgreSQL, connections to your databases, plain-language requests, and standard or PQC editions.",
+  path: "/flint/ai-db",
+});
 
 const BOX = "rounded-2xl border border-white/10 bg-white/5 px-5 py-4";
 
@@ -66,6 +69,8 @@ export default function AiDbPage() {
 
   return (
     <>
+      <JsonLd data={FLINT_AI_DB_PRODUCT} />
+      <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: "FLINT", path: "/flint" }, { name: "FLINT AI DB", path: "/flint/ai-db" }])} />
       <Section className="pb-12 pt-20">
         <Container size="xl">
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">

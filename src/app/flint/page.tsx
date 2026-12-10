@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { FLINT_PRODUCT, breadcrumbs, seo } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { FlintLogo } from "@/components/ui/FlintLogo";
 import { Container } from "@/components/ui/Container";
@@ -12,11 +14,12 @@ import { FadeIn } from "@/components/motion/FadeIn";
 import { ClosingCta } from "@/components/sections/shared/ClosingCta";
 import { DISPATCH_MANIFEST, DRILLING_REPORT } from "@/content/plans";
 
-export const metadata: Metadata = {
-  title: { absolute: "FLINT — Reports and Planning from Your Data" },
+export const metadata: Metadata = seo({
+  title: "FLINT by SUN-DRAM — Reports and Planning from Your Data",
   description:
     "One workspace for operational reporting and planning. Ask for a list, total or comparison, or for a loading plan, assignment, route, schedule or forecast.",
-};
+  path: "/flint",
+});
 
 const STEPS = [
   { id: "1", title: "Bring your records.", body: "A space owner uploads files or connects a supported source." },
@@ -47,6 +50,8 @@ export default function FlintPage() {
 
   return (
     <>
+      <JsonLd data={FLINT_PRODUCT} />
+      <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: "FLINT", path: "/flint" }])} />
       <Section className="pb-12 pt-20">
         <Container size="xl">
           <FadeIn className="max-w-4xl">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import { IndustryPage } from "@/components/sections/shared/IndustryPage";
 import { Card } from "@/components/ui/Card";
 import { RouteSketch } from "@/components/ui/RouteSketch";
@@ -6,10 +7,12 @@ import { SampleTag } from "@/components/ui/SampleTag";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { DELIVERY_ROUNDS } from "@/content/plans";
 
-export const metadata: Metadata = {
-  title: { absolute: "FLINT for Logistics — Delivery Rounds within Vehicle Capacity" },
-  description: "Choose which stops belong on each delivery round and in what order, within each van's weight limit. Distances are straight-line estimates.",
-};
+export const metadata: Metadata = seo({
+  title: "FLINT for Logistics — Delivery Rounds within Van Capacity",
+  description:
+    "Choose which stops belong on each delivery round and in what order, within each van's weight limit. Distances are straight-line estimates.",
+  path: "/industries/logistics",
+});
 
 export default function LogisticsPage() {
   const plan = DELIVERY_ROUNDS;
