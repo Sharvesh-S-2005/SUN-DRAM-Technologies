@@ -3,12 +3,19 @@ import { ManufacturingDemo } from "@/components/sections/home/ManufacturingDemo"
 import { AiDbIntro } from "@/components/sections/home/AiDbIntro";
 import { IndustryDirectory } from "@/components/sections/shared/IndustryDirectory";
 import { ClosingCta } from "@/components/sections/shared/ClosingCta";
-import { OrganizationJsonLd } from "@/components/sections/home/OrganizationJsonLd";
+import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
+
+export const metadata: Metadata = seo({
+  title: "SUN-DRAM Technologies — Creators of FLINT and FLINT AI DB",
+  description:
+    "SUN-DRAM Technologies builds FLINT and FLINT AI DB: ask in plain language and turn operational data into schedules, assignments and reports you can check.",
+  path: "/",
+});
 
 export default function Home() {
   return (
     <>
-      <OrganizationJsonLd />
       <Hero />
       <ManufacturingDemo />
       <AiDbIntro />

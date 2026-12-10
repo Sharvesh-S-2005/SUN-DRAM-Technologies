@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -7,10 +8,12 @@ import { Button } from "@/components/ui/Button";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { contactHref } from "@/content/plans";
 
-export const metadata: Metadata = {
-  title: { absolute: "ERP Design Preview — FLINT by SUN-DRAM" },
-  description: "Describe your organisation and review a visual design of the ERP you would receive, before any build is agreed.",
-};
+export const metadata: Metadata = seo({
+  title: "ERP Design Preview — Prompt-Based ERP from FLINT by SUN-DRAM",
+  description:
+    "Describe your organisation in plain words and review a visual design of the ERP you would receive from FLINT, before any build is agreed.",
+  path: "/flint/erp-design-preview",
+});
 
 const ORGANISATION = "Example Pumps Pvt Ltd";
 const PAGES = [

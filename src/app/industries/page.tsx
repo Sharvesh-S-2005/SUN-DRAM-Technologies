@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import { IndustryDirectory } from "@/components/sections/shared/IndustryDirectory";
 import { ClosingCta } from "@/components/sections/shared/ClosingCta";
 
-export const metadata: Metadata = {
-  title: { absolute: "FLINT by Industry — SUN-DRAM Technologies" },
-  description: "See how FLINT is used for colleges, manufacturing, logistics, IT planning and e-commerce, each with a worked example on sample data.",
-};
+export const metadata: Metadata = seo({
+  title: "FLINT by Industry — Colleges, Manufacturing, Logistics, IT",
+  description:
+    "See how FLINT is used for colleges, manufacturing, logistics, IT planning and e-commerce, each with a worked example on sample data.",
+  path: "/industries",
+});
 
 export default function IndustriesPage() {
   return (

@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import { AboutHeader } from "@/components/sections/about/AboutHeader";
 import { HowWeWork } from "@/components/sections/about/HowWeWork";
 import { RecognitionAndRegistration } from "@/components/sections/about/RecognitionAndRegistration";
 import { ClosingCta } from "@/components/sections/shared/ClosingCta";
 
-export const metadata: Metadata = {
-  title: { absolute: "About SUN-DRAM Technologies" },
+export const metadata: Metadata = seo({
+  title: "About SUN-DRAM Technologies — The Company Behind FLINT",
   description:
-    "SUN-DRAM Technologies, founded by Sharvesh Senthilkumar, builds FLINT and FLINT AI DB in Coimbatore: software for operational reporting, allocation and scheduling.",
-};
+    "SUN-DRAM Technologies, founded by Sharvesh Senthilkumar in Coimbatore, builds FLINT and FLINT AI DB for operational reporting, allocation and scheduling.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

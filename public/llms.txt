@@ -1,0 +1,25 @@
+# SUN-DRAM Technologies
+
+> SUN-DRAM Technologies, founded by Sharvesh Senthilkumar in Coimbatore, India, builds FLINT and FLINT AI DB: software that turns an organisation's own operational data into reports, allocations and schedules from plain-language requests.
+
+FLINT works on one rule: a language model plans, the product's own code computes, and a person approves. Each report states how its answer was worked out. Planning results (seating, groups, schedules, routes) are good, checked arrangements found by search; they are not claimed to be the best possible.
+
+## Products
+
+- [FLINT](https://company.sundram.tech/flint): a workspace for operational reporting and planning. Ask for a list, total or comparison, or for a loading plan, assignment, route, schedule or forecast.
+- [FLINT AI DB](https://company.sundram.tech/flint/ai-db): a PostgreSQL-based data and query layer with private data spaces, connections to existing databases (PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, MongoDB, SQLite, JSON over HTTPS) and an API. Two editions: standard, and PQC (rows and results encrypted with AES-256, each customer's key sealed with X25519 and ML-KEM-768, results signed with ML-DSA-65). The PQC edition has not been reviewed by an outside security firm.
+- [ERP design preview](https://company.sundram.tech/flint/erp-design-preview): describe an organisation and review a visual design of its ERP before any build is agreed.
+- [Try FLINT](https://flint.sundram.tech/): the product itself.
+
+## Industries, each with a worked example on sample data
+
+- [Colleges](https://company.sundram.tech/industries/colleges): lab allocation and faculty reports.
+- [Manufacturing](https://company.sundram.tech/industries/manufacturing): machine schedules from work orders.
+- [Logistics](https://company.sundram.tech/industries/logistics): delivery rounds within vehicle capacity.
+- [IT planning](https://company.sundram.tech/industries/it-planning): release tests on shared environments (a proposed pilot).
+- [E-commerce](https://company.sundram.tech/industries/e-commerce): dispatch manifests in fewer vans.
+
+## Company
+
+- [About](https://company.sundram.tech/about): the company, its recognition and registration.
+- [Contact](https://company.sundram.tech/contact): demos, database connections, API walkthroughs. Email founder@sundram.tech.

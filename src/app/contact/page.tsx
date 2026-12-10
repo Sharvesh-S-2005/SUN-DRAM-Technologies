@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import { ContactHeader } from "@/components/sections/contact/ContactHeader";
 import { ContactChannels } from "@/components/sections/contact/ContactChannels";
 import { ContactForm } from "@/components/sections/contact/ContactForm";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 
-export const metadata: Metadata = {
-  title: { absolute: "Contact SUN-DRAM Technologies — Demo and Integration Enquiries" },
-  description: "Ask for a FLINT demo, a database connection, an API walkthrough or an ERP design preview. Tell us your records, your task and the rules a useful result must satisfy.",
-};
+export const metadata: Metadata = seo({
+  title: "Contact SUN-DRAM Technologies — Demos and Integration",
+  description:
+    "Ask for a FLINT demo, a database connection, an API walkthrough or an ERP design preview. Tell us your records, your task and the rules a result must meet.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

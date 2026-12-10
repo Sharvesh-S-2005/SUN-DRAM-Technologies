@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import { IndustryPage } from "@/components/sections/shared/IndustryPage";
 import { Card } from "@/components/ui/Card";
 import { CapacityBar } from "@/components/ui/CapacityBar";
@@ -6,10 +7,12 @@ import { SampleTag } from "@/components/ui/SampleTag";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { DISPATCH_MANIFEST } from "@/content/plans";
 
-export const metadata: Metadata = {
-  title: { absolute: "FLINT for E-commerce — Dispatch Manifests in Fewer Vans" },
-  description: "Assign packed orders to as few vans as possible within each van's weight limit: a loading manifest with assigned weight and remaining capacity.",
-};
+export const metadata: Metadata = seo({
+  title: "FLINT for E-commerce — Dispatch Manifests in Fewer Vans",
+  description:
+    "Assign packed orders to as few vans as possible within each van's weight limit: a loading manifest with assigned weight and remaining capacity.",
+  path: "/industries/e-commerce",
+});
 
 export default function EcommercePage() {
   const plan = DISPATCH_MANIFEST;
