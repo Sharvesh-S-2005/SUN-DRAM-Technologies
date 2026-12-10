@@ -3,12 +3,13 @@ export function FlintLogo({ size = 28, className = "" }: { size?: number; classN
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src="/flint-logo.png"
+      src="/flint-logo.webp"
       alt="FLINT"
       width={size}
       height={size}
       className={`shrink-0 rounded-[28%] border border-gold/60 bg-[#000] object-cover shadow-[0_0_22px_rgba(220,188,115,0.25)] ${className}`}
-      style={{ width: size, height: size }}
+      loading="lazy"
+      decoding="async"
     />
   );
 }

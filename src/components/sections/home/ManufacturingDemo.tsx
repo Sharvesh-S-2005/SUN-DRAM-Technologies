@@ -16,7 +16,7 @@ export function ManufacturingDemo() {
     <Section>
       <Container size="xl">
         <FadeIn className="max-w-3xl">
-          <Eyebrow>A WORKED EXAMPLE</Eyebrow>
+          <Eyebrow>A WORKED EXAMPLE: A MACHINE SCHEDULE FROM WORK ORDERS</Eyebrow>
           <h2 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
             Six pump orders share one lathe, one mill and one drill. What should run next?
           </h2>
