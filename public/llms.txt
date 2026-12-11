@@ -23,3 +23,25 @@ FLINT works on one rule: a language model plans, the product's own code computes
 
 - [About](https://company.sundram.tech/about): the company, its recognition and registration.
 - [Contact](https://company.sundram.tech/contact): demos, database connections, API walkthroughs. Email founder@sundram.tech.
+- [FLINT in brief](https://company.sundram.tech/answers): quick facts, where each question is answered, and a glossary.
+
+## Quick facts
+
+- FLINT is reporting and planning software. A person asks in plain language; FLINT answers from that organisation's own records and states how the answer was worked out.
+- A language model plans the steps. FLINT's own code computes the result. The model is never sent the rows.
+- Results: lists, counts, totals, averages and comparisons; allocations, assignments, balanced groups, machine schedules and delivery routes; forecasts. Downloads as PDF or Excel, or JSON through the API.
+- Inputs: Excel (.xlsx) and CSV uploads, up to 200,000 rows, 60 columns and 40 MB a table; or read-only connections to existing databases.
+- Planning results come from heuristic search and are checked against their rules. They are not claimed to be optimal.
+- The delivery-route planner currently uses straight-line distances, not road distances.
+- FLINT has been evaluated on sample operational data and public benchmarks; work with pilot teams is the next step.
+- Creating an account at flint.sundram.tech is free today. Prices for paid plans have not been published.
+- The company is registered with the Ministry of MSME, Government of India, and has received startup funding from the Government of Tamil Nadu.
+
+## Common questions
+
+- What is FLINT? Reporting and planning software from SUN-DRAM Technologies that turns operational records into reports, allocations, schedules and delivery rounds from plain-language requests.
+- Is FLINT a chatbot? No. The language model only writes a plan of fixed steps; FLINT's code produces the figures, so the same request on the same records gives the same answer.
+- Can FLINT AI DB change my database? No. It sends only read-only statements against approved tables or views, through a read-only account.
+- How is FLINT AI DB different from text-to-SQL? The model chooses from a fixed set of steps instead of writing free SQL, and every request is recorded with who asked and how it was handled.
+- Who is the PQC edition for? Organisations whose records must stay confidential for many years, such as banks. Schools, colleges and workshops are normally served by the standard edition.
+- Does FLINT replace an ERP? No. It works beside existing systems, reading their exports or approved database views.

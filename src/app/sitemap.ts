@@ -12,6 +12,7 @@ const ROUTES = [
   "/industries/logistics",
   "/industries/it-planning",
   "/industries/e-commerce",
+  "/answers",
   "/about",
   "/contact",
 ];

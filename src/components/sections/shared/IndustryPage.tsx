@@ -5,6 +5,8 @@ import { Section } from "@/components/ui/Section";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { ClosingCta } from "@/components/sections/shared/ClosingCta";
 import { contactHref } from "@/content/plans";
+import { Answers } from "@/components/sections/shared/Answers";
+import { INDUSTRY_ANSWERS } from "@/content/answers";
 
 type IndustryPageProps = {
   industry: string;
@@ -32,6 +34,8 @@ export function IndustryPage({
   children,
   ctaLabel = "Request a demo",
 }: IndustryPageProps) {
+  const questions = INDUSTRY_ANSWERS[industry] ?? [];
+
   return (
     <>
       <Section className="pb-10 pt-20">
@@ -58,6 +62,8 @@ export function IndustryPage({
       <Section className="pt-6">
         <Container size="xl">{children}</Container>
       </Section>
+
+      {questions.length > 0 && <Answers heading={`What people ask about FLINT for ${industry === "IT planning" ? industry : industry.toLowerCase()}`} items={questions} />}
 
       <ClosingCta
         heading="Which report or plan does your team rebuild every week?"

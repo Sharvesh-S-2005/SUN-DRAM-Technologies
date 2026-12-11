@@ -13,6 +13,8 @@ import { SampleTag } from "@/components/ui/SampleTag";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { ClosingCta } from "@/components/sections/shared/ClosingCta";
 import { DISPATCH_MANIFEST, DRILLING_REPORT } from "@/content/plans";
+import { Answers } from "@/components/sections/shared/Answers";
+import { FLINT_ANSWERS } from "@/content/answers";
 
 export const metadata: Metadata = seo({
   title: "FLINT by SUN-DRAM — Reports and Planning from Your Data",
@@ -160,6 +162,8 @@ export default function FlintPage() {
           <p className="mt-4 text-sm text-zinc-500">The same instruction is carried through all three steps, on sample data.</p>
         </Container>
       </Section>
+
+      <Answers heading="What people ask about using FLINT" items={FLINT_ANSWERS} />
 
       <ClosingCta
         heading="Which report or plan does your team rebuild every week?"

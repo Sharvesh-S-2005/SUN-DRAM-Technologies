@@ -10,6 +10,8 @@ import { DataTable } from "@/components/ui/DataTable";
 import { SampleTag } from "@/components/ui/SampleTag";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { contactHref, DISPATCH_MANIFEST } from "@/content/plans";
+import { Answers } from "@/components/sections/shared/Answers";
+import { AI_DB_ANSWERS } from "@/content/answers";
 
 export const metadata: Metadata = seo({
   title: "FLINT AI DB — PostgreSQL-Based Data and Query Layer",
@@ -332,6 +334,7 @@ export default function AiDbPage() {
           </div>
         </Container>
       </Section>
+      <Answers heading="What people ask about FLINT AI DB and the PQC edition" items={AI_DB_ANSWERS} />
     </>
   );
 }
