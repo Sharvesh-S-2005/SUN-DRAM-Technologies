@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -12,6 +13,12 @@ export function HowAndFaq() {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: FAQ.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })),
+  };
+  const steps = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: "How to get a report or a plan from your records with FLINT",
+    step: STEPS.map((step, index) => ({ "@type": "HowToStep", position: index + 1, name: step.title, text: step.body })),
   };
   return (
     <>
@@ -37,7 +44,7 @@ export function HowAndFaq() {
         </Container>
       </Section>
 
-      <Section>
+      <Section id="questions" className="scroll-mt-24">
         <Container size="xl">
           <FadeIn className="max-w-3xl">
             <Eyebrow>QUESTIONS</Eyebrow>
@@ -53,9 +60,17 @@ export function HowAndFaq() {
               </Card>
             ))}
           </div>
+          <p className="mt-8 text-base text-zinc-400">
+            More in{" "}
+            <Link href="/answers" className="text-gold underline-offset-4 hover:underline">
+              FLINT in brief: quick facts, answers and glossary
+            </Link>
+            .
+          </p>
         </Container>
       </Section>
       <JsonLd data={facts} />
+      <JsonLd data={steps} />
     </>
   );
 }

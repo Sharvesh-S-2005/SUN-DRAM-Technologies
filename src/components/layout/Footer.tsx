@@ -9,6 +9,7 @@ const GROUPS = [
     title: "Company",
     links: [
       { label: "About SUN-DRAM", href: "/about" },
+      { label: "FLINT in brief", href: "/answers" },
       { label: "Contact", href: "/contact" },
     ],
   },
