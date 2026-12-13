@@ -307,7 +307,7 @@ export default function AiDbPage() {
               </Card>
             </FadeIn>
             <FadeIn delay={0.1} className="min-w-0">
-              <Card className="h-full !border-iris/50">
+              <Card className="h-full !border-gold">
                 <h3 className="text-2xl font-semibold tracking-[-0.02em] text-white">PQC edition</h3>
                 <p className="mt-2 text-sm text-zinc-500">On request, for banks and other long-retention records</p>
                 <ul className="mt-6 space-y-4 text-base leading-7 text-zinc-300">

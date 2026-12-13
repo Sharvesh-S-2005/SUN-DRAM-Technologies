@@ -3,58 +3,16 @@
 import { FlintLogo } from "@/components/ui/FlintLogo";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Gantt } from "@/components/ui/Gantt";
 import { SampleTag } from "@/components/ui/SampleTag";
 import { PUMP_SCHEDULE } from "@/content/plans";
 
 export function Hero() {
-  const [pointer, setPointer] = useState({ x: 0, y: 0 });
-
   return (
     <section
       className="relative flex min-h-[92vh] items-center overflow-hidden px-6 py-20 sm:px-10 lg:px-16"
-      onMouseMove={(event) => {
-        const rect = event.currentTarget.getBoundingClientRect();
-        setPointer({
-          x: (event.clientX - rect.left) / rect.width - 0.5,
-          y: (event.clientY - rect.top) / rect.height - 0.5,
-        });
-      }}
     >
-      <motion.div
-        className="absolute inset-0"
-        animate={{ x: pointer.x * 24, y: pointer.y * 24, scale: 1.02 }}
-        transition={{ type: "spring", stiffness: 60, damping: 20, mass: 0.4 }}
-        aria-hidden="true"
-      >
-        <svg viewBox="0 0 1200 800" className="h-full w-full opacity-60">
-          <g stroke="rgba(34,211,238,0.28)" strokeWidth="1" fill="none">
-            <path d="M120 180 C300 80, 480 120, 620 260 S900 420, 1080 320" />
-            <path d="M170 600 C320 470, 470 480, 610 590 S930 700, 1100 550" stroke="rgba(167,139,250,0.34)" />
-            <path d="M250 120 L380 280" />
-            <path d="M760 140 L900 260" />
-            <path d="M520 420 L720 520" />
-          </g>
-          {[...Array(18)].map((_, index) => (
-            <circle key={index} cx={120 + index * 60} cy={120 + ((index * 37) % 280)} r="3" fill={index % 3 === 1 ? "#a78bfa" : "#22d3ee"} opacity="0.95" />
-          ))}
-        </svg>
-      </motion.div>
-
-      <div className="absolute inset-0" aria-hidden="true">
-        {[...Array(18)].map((_, index) => (
-          <motion.div
-            key={index}
-            className="absolute h-2 w-2 rounded-full bg-cyan-300/80 shadow-[0_0_20px_rgba(110,231,249,0.8)]"
-            style={{ left: `${8 + index * 5}%`, top: `${16 + ((index * 7) % 70)}%` }}
-            animate={{ opacity: [0.2, 1, 0.2], scale: [0.8, 1.4, 0.8] }}
-            transition={{ duration: 2.6 + (index % 5) * 0.4, repeat: Infinity, ease: "easeInOut" }}
-          />
-        ))}
-      </div>
-
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-14">
         <div className="min-w-0">
           <motion.p
@@ -68,8 +26,8 @@ export function Hero() {
           </motion.p>
           <motion.h1
             className="text-4xl font-semibold tracking-[-0.04em] text-white sm:text-5xl"
-            initial={{ opacity: 0, y: 30, filter: "blur(16px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           >
             Turn operational data into schedules, assignments and decisions your team can check.
@@ -106,7 +64,7 @@ export function Hero() {
         </div>
 
         <motion.div
-          className="min-w-0 rounded-[2rem] border-2 border-gold bg-cyan-950/30 p-6 backdrop-blur-xl sm:p-8"
+          className="min-w-0 rounded-[2rem] border border-gold bg-black p-6 sm:p-8"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.5 }}

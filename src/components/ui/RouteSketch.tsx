@@ -21,7 +21,7 @@ export function RouteSketch() {
         })}
         {stops.map((stop) => (
           <g key={stop.stop}>
-            <circle cx={x(stop.lon)} cy={y(stop.lat)} r="9" fill="#000" stroke="#a5f3fc" strokeWidth="1" />
+            <circle cx={x(stop.lon)} cy={y(stop.lat)} r="9" fill="#000" stroke="#d4af37" strokeWidth="1" />
             <text x={x(stop.lon)} y={y(stop.lat) + 3.5} textAnchor="middle" fontSize="9" fill="#e4e4e7">
               {stop.van.replace("Van ", "")}.{stop.n}
             </text>

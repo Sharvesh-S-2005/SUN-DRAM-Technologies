@@ -1,44 +1,47 @@
 @import "tailwindcss";
 
+/* Two colours only: pure black and royal gold. The pages are written with Tailwind's cyan names for their accent, so the
+   accent is re-pointed here: every "cyan" on the site is a shade of the one gold. No glows, no second hue. */
 :root {
   --background: #000000;
   --foreground: #f5f5f5;
-  /* The third colour: an antique gold, kept to hairlines and a few frames. */
-  --gold: #dcbc73;
-  /* A violet beside the cyan and the gold: the glows, the hero's dots, a hairline under the header. */
-  --iris: #a78bfa;
+  --gold: #d4af37;
+  --color-cyan-100: #f5e6b3;
+  --color-cyan-200: #ecd686;
+  --color-cyan-300: #e0c25a;
+  --color-cyan-400: #d4af37;
+  --color-cyan-500: #b8922a;
+  --color-cyan-950: #0d0a02;
 }
 
-/* The bright theme. The pages are written in Tailwind's own colour names (white text, zinc greys, cyan accents on black),
-   so the bright theme re-points those names: "white" becomes the ink, "black" the paper, and the cyans and the gold
-   deepen so they still read on a light page. Dark is the default and is untouched. Chosen with the switch in the header. */
+/* The bright theme, chosen with the switch in the header: white paper, black ink, and the same gold deepened so it
+   still reads on a light page. "white" becomes the ink and "black" the paper. Dark is the default. */
 :root[data-theme="light"] {
   color-scheme: light;
-  --background: #e3eaf1;
-  --foreground: #070d18;
-  --gold: #8f6a14;
-  --iris: #6d28d9;
-  --color-white: #070d18;
-  --color-black: #e3eaf1;
-  --color-zinc-100: #0f172a;
-  --color-zinc-200: #111827;
-  --color-zinc-300: #1e293b;
-  --color-zinc-400: #334155;
-  --color-zinc-500: #475569;
-  --color-cyan-100: #0e4f63;
-  --color-cyan-200: #0e4f63;
-  --color-cyan-300: #0b5f78;
-  --color-cyan-400: #0784a3;
-  --color-cyan-950: #ecfeff;
+  --background: #ffffff;
+  --foreground: #000000;
+  --gold: #8a6a0a;
+  --color-white: #000000;
+  --color-black: #ffffff;
+  --color-zinc-100: #111111;
+  --color-zinc-200: #1a1a1a;
+  --color-zinc-300: #262626;
+  --color-zinc-400: #404040;
+  --color-zinc-500: #525252;
+  --color-cyan-100: #5c4606;
+  --color-cyan-200: #5c4606;
+  --color-cyan-300: #7a5c08;
+  --color-cyan-400: #8a6a0a;
+  --color-cyan-500: #8a6a0a;
+  --color-cyan-950: #fbf6e6;
 }
 
-/* Panels are a faint white film on black; on paper the same film would be a grey smudge, so there they are solid white
-   and lifted off the page by a shadow. */
+/* Panels are a faint white film on black; on paper the same film would vanish, so there they are a pale grey with a line. */
 :root[data-theme="light"] .bg-white\/5,
 :root[data-theme="light"] .bg-white\/10,
 :root[data-theme="light"] .bg-white\/\[0\.04\] {
-  background-color: #ffffff;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1), 0 18px 44px rgba(15, 23, 42, 0.12);
+  background-color: #f5f5f5;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
 }
 
 /* Fields are white on the tinted page; hairlines that were a tenth of white become a firm grey line. */
@@ -49,18 +52,17 @@
 }
 :root[data-theme="light"] .border-white\/5,
 :root[data-theme="light"] .border-white\/10 {
-  border-color: rgba(15, 23, 42, 0.2);
+  border-color: rgba(0, 0, 0, 0.2);
 }
 :root[data-theme="light"] .border-white\/15,
 :root[data-theme="light"] .border-white\/20 {
-  border-color: rgba(15, 23, 42, 0.3);
+  border-color: rgba(0, 0, 0, 0.3);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-gold: var(--gold);
-  --color-iris: var(--iris);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -82,6 +84,6 @@ body {
 }
 
 ::selection {
-  background: rgba(34, 211, 238, 0.35);
+  background: rgba(212, 175, 55, 0.4);
   color: var(--foreground);
 }
