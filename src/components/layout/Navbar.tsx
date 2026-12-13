@@ -15,8 +15,8 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-black/60 backdrop-blur-xl">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -bottom-px h-px bg-gradient-to-r from-transparent via-iris/70 to-transparent" />
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-white/[0.04] backdrop-blur-2xl backdrop-saturate-150">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -bottom-px h-px bg-gold/40" />
         <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-6 py-4 sm:px-10 lg:px-16">
           <Link
             href="/"

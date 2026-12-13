@@ -8,9 +8,9 @@ type CardProps = {
 };
 
 const VARIANT_CLASSES = {
-  default: "border-gold/45 bg-white/5 backdrop-blur-xl",
+  default: "border-gold/45 bg-white/5",
   strong:
-    "border-cyan-400/30 bg-white/[0.04] backdrop-blur-xl shadow-[0_0_80px_rgba(34,211,238,0.16)]",
+    "border-cyan-400/50 bg-white/[0.04]",
 };
 
 export function Card({ children, className = "", variant = "default" }: CardProps) {

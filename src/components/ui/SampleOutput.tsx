@@ -11,7 +11,7 @@ type SampleOutputProps = {
 /** One FLINT result as a visitor would read it: the question, how it was read, the first rows, and what was checked. */
 export function SampleOutput({ sample, showNeeds = false, className = "" }: SampleOutputProps) {
   return (
-    <div className={`rounded-[2rem] border border-gold/45 bg-white/5 p-6 text-left backdrop-blur-xl sm:p-8 ${className}`.trim()}>
+    <div className={`rounded-[2rem] border border-gold/45 bg-white/5 p-6 text-left sm:p-8 ${className}`.trim()}>
       <div className="flex items-start justify-between gap-4">
         <p className="text-lg leading-7 text-cyan-100">&ldquo;{sample.question}&rdquo;</p>
         <span className="shrink-0 rounded-full border border-gold/80 px-3 py-1 text-xs text-white">Sample data</span>
