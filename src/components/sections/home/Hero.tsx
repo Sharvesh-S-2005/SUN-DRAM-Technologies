@@ -11,12 +11,12 @@ import { PUMP_SCHEDULE } from "@/content/plans";
 export function Hero() {
   return (
     <section
-      className="relative flex min-h-[92vh] items-center overflow-hidden px-6 py-20 sm:px-10 lg:px-16"
+      className="relative flex min-h-[calc(100vh-4.5rem)] items-center overflow-hidden px-6 py-10 sm:px-10 lg:px-16 [@media(max-height:780px)]:items-start [@media(max-height:780px)]:py-6"
     >
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-14">
         <div className="min-w-0">
           <motion.p
-            className="mb-5 flex items-center gap-4 text-[0.7rem] uppercase tracking-[0.55em] font-semibold text-cyan-300"
+            className="mb-5 flex items-center gap-4 [@media(max-height:780px)]:mb-3 text-[0.7rem] uppercase tracking-[0.55em] font-semibold text-cyan-300"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
@@ -25,7 +25,7 @@ export function Hero() {
             FLINT by SUN-DRAM
           </motion.p>
           <motion.h1
-            className="text-4xl font-semibold tracking-[-0.04em] text-white sm:text-5xl"
+            className="text-4xl font-semibold tracking-[-0.04em] text-white sm:text-5xl [@media(max-height:780px)]:sm:text-[2.5rem] [@media(max-height:780px)]:sm:leading-[1.08]"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -33,7 +33,7 @@ export function Hero() {
             Turn operational data into schedules, assignments and decisions your team can check.
           </motion.h1>
           <motion.p
-            className="mt-6 max-w-xl text-lg leading-8 text-zinc-100"
+            className="mt-6 max-w-xl text-lg leading-8 text-zinc-100 [@media(max-height:780px)]:mt-4 [@media(max-height:780px)]:text-base [@media(max-height:780px)]:leading-7"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -49,7 +49,7 @@ export function Hero() {
             calculate a result, shows how it understood the instruction and delivers a report your team can use.
           </motion.p>
           <motion.div
-            className="mt-10 flex flex-col items-start gap-4 sm:flex-row"
+            className="mt-10 flex flex-col items-start gap-4 sm:flex-row [@media(max-height:780px)]:mt-6"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
