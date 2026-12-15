@@ -14,11 +14,13 @@ type GanttProps = {
   /** Offer a button per job so a visitor can follow one job from first operation to last. */
   followable?: string[];
   followLabel?: string;
+  /** On the home page's first screen: rows and text grow with the height of the window. */
+  roomy?: boolean;
   caption: string;
 };
 
 /** A schedule drawn as lanes of blocks. Every block carries its text, so nothing depends on colour alone. */
-export function Gantt({ lanes, blocks, finish, laneKey = "lane", followable, followLabel = "Follow", caption }: GanttProps) {
+export function Gantt({ lanes, blocks, finish, laneKey = "lane", followable, followLabel = "Follow", roomy = false, caption }: GanttProps) {
   const [followed, setFollowed] = useState<string | null>(followable?.[0] ?? null);
   const ticks = Array.from({ length: Math.floor(finish / 50) + 1 }, (_, index) => index * 50);
 
@@ -46,9 +48,9 @@ export function Gantt({ lanes, blocks, finish, laneKey = "lane", followable, fol
       <div className="overflow-x-auto">
         <div className="min-w-[30rem]">
           {lanes.map((lane) => (
-            <div key={lane} className="flex items-center gap-3 border-t border-white/10 py-2">
-              <div className="w-24 shrink-0 text-sm text-zinc-300">{lane}</div>
-              <div className="relative h-11 flex-1">
+            <div key={lane} className={`flex items-center gap-3 border-t border-white/10 py-2 ${roomy ? "lg:py-[1.2vh]" : ""}`}>
+              <div className={`w-24 shrink-0 text-sm text-zinc-300 ${roomy ? "lg:text-[clamp(0.875rem,2vh,1.6rem)]" : ""}`}>{lane}</div>
+              <div className={`relative h-11 flex-1 ${roomy ? "lg:h-[clamp(2.75rem,12vh,10rem)]" : ""}`}>
                 {blocks
                   .filter((block) => block[laneKey] === lane)
                   .map((block) => {
@@ -58,7 +60,7 @@ export function Gantt({ lanes, blocks, finish, laneKey = "lane", followable, fol
                       <div
                         key={`${block.job}-${block.start}`}
                         title={`${block.job}, ${block.label} on ${block.lane}: minute ${block.start} to ${block.end}`}
-                        className={`absolute top-0 flex h-full items-center overflow-hidden rounded-md border px-1.5 text-xs leading-tight ${
+                        className={`absolute top-0 flex h-full items-center overflow-hidden rounded-md border px-1.5 text-xs leading-tight ${roomy ? "lg:text-[clamp(0.75rem,1.8vh,1.4rem)]" : ""} ${
                           active ? "border-cyan-200 bg-cyan-400/40 text-white" : "border-cyan-400/35 bg-cyan-400/10 text-zinc-100"
                         }`}
                         style={{ left: `${(block.start / finish) * 100}%`, width: `${((block.end - block.start) / finish) * 100}%` }}
