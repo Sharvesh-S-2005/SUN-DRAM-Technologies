@@ -11,7 +11,7 @@ import { PUMP_SCHEDULE } from "@/content/plans";
 export function Hero() {
   return (
     <section
-      className="relative flex min-h-[calc(100vh-4.5rem)] items-center overflow-hidden px-6 py-10 sm:px-10 lg:px-16 [@media(max-height:780px)]:items-start [@media(max-height:780px)]:py-6"
+      className="relative flex min-h-[calc(100vh-4.5rem)] items-center overflow-hidden px-6 py-10 sm:px-10 lg:px-16 [@media(max-height:780px)]:py-6"
     >
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-14">
         <div className="min-w-0">
